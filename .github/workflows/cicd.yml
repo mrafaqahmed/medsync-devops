@@ -75,22 +75,22 @@ jobs:
     name: Deploy to Kubernetes
     needs: build-scan-push
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: self-hosted   # Windows runner on the machine hosting the Kind cluster
+    runs-on: self-hosted   # Windows runner on the machine hosting the Kubernetes cluster
     defaults:
       run:
-        shell: bash
+        shell: powershell
     steps:
       - uses: actions/checkout@v4
       - name: Apply manifests with new image tag
         run: |
-          sed -E "s#image: .*medsync:.*#image: ${IMAGE}:${{ needs.build-scan-push.outputs.sha }}#" k8s/app.yaml | kubectl apply -f -
+          $tag = "${{ env.IMAGE }}:${{ needs.build-scan-push.outputs.sha }}"
+          (Get-Content k8s/app.yaml -Raw) -replace 'image: .*medsync:.*', "image: $tag" | kubectl apply -f -
       - name: Create/refresh secret from GitHub Secrets
         run: |
-          kubectl -n medsync create secret generic medsync-secret \
-            --from-literal=DB_URL='${{ secrets.DB_URL }}' --dry-run=client -o yaml | kubectl apply -f -
+          kubectl -n medsync create secret generic medsync-secret --from-literal=DB_URL="${{ secrets.DB_URL }}" --dry-run=client -o yaml | kubectl apply -f -
       - name: Wait for rolling update
-        run: kubectl -n medsync rollout status deployment/medsync --timeout=180s
+        run: kubectl -n medsync rollout status deployment/medsync --timeout=240s
       - name: Verify live version
         run: |
-          sleep 5
-          curl -fsS "${{ secrets.APP_URL }}/health"
+          Start-Sleep -Seconds 5
+          curl.exe -fsS "${{ secrets.APP_URL }}/health"
