@@ -43,7 +43,7 @@ spec:
     spec:
       containers:
         - name: medsync
-          image: ghcr.io/OWNER/medsync:latest   # replaced by CD with commit-SHA tag
+          image: ghcr.io/mrafaqahmed/medsync:latest   # replaced by CD with commit-SHA tag
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
