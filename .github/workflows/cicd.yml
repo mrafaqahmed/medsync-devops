@@ -76,18 +76,15 @@ jobs:
     name: Deploy to Kubernetes
     needs: build-scan-push
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest   # use "self-hosted" if the cluster is local (Minikube/Kind)
+    runs-on: self-hosted   # Windows runner on the machine hosting the Kind cluster
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
-      - uses: azure/setup-kubectl@v4
-      - name: Configure kubeconfig from secret
+      - name: Apply manifests with new image tag
         run: |
-          mkdir -p ~/.kube
-          echo "${{ secrets.KUBE_CONFIG_B64 }}" | base64 -d > ~/.kube/config
-          chmod 600 ~/.kube/config
-      - name: Apply manifests
-        run: |
-          sed "s#ghcr.io/OWNER/medsync:latest#${IMAGE}:${{ needs.build-scan-push.outputs.sha }}#" k8s/app.yaml | kubectl apply -f -
+          sed -E "s#image: .*medsync:.*#image: ${IMAGE}:${{ needs.build-scan-push.outputs.sha }}#" k8s/app.yaml | kubectl apply -f -
       - name: Create/refresh secret from GitHub Secrets
         run: |
           kubectl -n medsync create secret generic medsync-secret \
