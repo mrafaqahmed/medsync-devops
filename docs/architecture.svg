@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="620" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1200" height="64" fill="#0b3d6b"/>
+  <text x="36" y="40" fill="#ffffff" font-size="24" font-weight="700">MedSync — End-to-End DevOps Architecture (Phase-2 MVP)</text>
+  <text x="1164" y="38" fill="#cbd5e1" font-size="13" text-anchor="end">Afaq Ahmed (55241) · Usama bin Ahmed (56340)</text>
+
+  <!-- Stage 1: GitHub -->
+  <rect x="30" y="95" width="210" height="175" rx="12" fill="#ffffff" stroke="#0b5cab" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="30" y="95" width="210" height="34" rx="12" fill="#0b5cab"/>
+  <text x="135" y="117" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">1. Source Control (GitHub)</text>
+  <text x="48" y="154" fill="#1e293b" font-size="13" font-weight="600">mrafaqahmed/medsync-devops</text>
+  <text x="48" y="178" fill="#475569" font-size="12">• Feature branches + PRs</text>
+  <text x="48" y="198" fill="#475569" font-size="12">• Protected main branch</text>
+  <text x="48" y="218" fill="#475569" font-size="12">• Encrypted Repo Secrets</text>
+  <text x="48" y="238" fill="#475569" font-size="12">  (APP_URL, DB_URL)</text>
+
+  <!-- Stage 2: CI/CD -->
+  <rect x="285" y="95" width="330" height="175" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="285" y="95" width="330" height="34" rx="12" fill="#0f766e"/>
+  <text x="450" y="117" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">2. Automated CI/CD (GitHub Actions)</text>
+  <rect x="303" y="144" width="90" height="52" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="348" y="166" fill="#065f46" font-size="12" font-weight="700" text-anchor="middle">Lint &amp; Test</text>
+  <text x="348" y="184" fill="#047857" font-size="11" text-anchor="middle">ESLint + 5 tests</text>
+
+  <rect x="405" y="144" width="95" height="52" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="452" y="166" fill="#065f46" font-size="12" font-weight="700" text-anchor="middle">Build &amp; Scan</text>
+  <text x="452" y="184" fill="#047857" font-size="11" text-anchor="middle">Docker + Trivy</text>
+
+  <rect x="512" y="144" width="88" height="52" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="556" y="166" fill="#065f46" font-size="12" font-weight="700" text-anchor="middle">Push &amp; CD</text>
+  <text x="556" y="184" fill="#047857" font-size="11" text-anchor="middle">GHCR + K8s</text>
+
+  <text x="303" y="222" fill="#475569" font-size="12">• Multi-stage Alpine image (non-root UID 1000)</text>
+  <text x="303" y="242" fill="#475569" font-size="12">• Trivy blocks CRITICAL fixed CVEs</text>
+  <text x="303" y="260" fill="#475569" font-size="12">• Self-hosted runner runs kubectl rolling update</text>
+
+  <!-- Stage 3: Container Registry -->
+  <rect x="660" y="95" width="220" height="175" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="660" y="95" width="220" height="34" rx="12" fill="#7c3aed"/>
+  <text x="770" y="117" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">3. Container Registry</text>
+  <text x="678" y="156" fill="#1e293b" font-size="13" font-weight="600">GitHub Container Registry</text>
+  <text x="678" y="178" fill="#475569" font-size="12">ghcr.io/mrafaqahmed/medsync</text>
+  <text x="678" y="204" fill="#475569" font-size="12">• Automated dual tagging:</text>
+  <text x="678" y="224" fill="#475569" font-size="12">  - :latest</text>
+  <text x="678" y="244" fill="#475569" font-size="12">  - :&lt;short-commit-sha&gt;</text>
+
+  <!-- Stage 4: Public Access -->
+  <rect x="925" y="95" width="245" height="175" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="925" y="95" width="245" height="34" rx="12" fill="#d97706"/>
+  <text x="1047" y="117" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">4. Public HTTPS Endpoint</text>
+  <text x="943" y="156" fill="#1e293b" font-size="13" font-weight="600">Live Verification (Task 2.5)</text>
+  <text x="943" y="180" fill="#475569" font-size="12">• HTTPS Tunnel → K8s Service</text>
+  <text x="943" y="200" fill="#475569" font-size="12">• GET /health → live version</text>
+  <text x="943" y="220" fill="#475569" font-size="12">• UI Footer displays version</text>
+  <text x="943" y="240" fill="#475569" font-size="12">• Zero-downtime rollout check</text>
+
+  <!-- Stage 5: Kubernetes Cluster -->
+  <rect x="30" y="330" width="560" height="255" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="30" y="330" width="560" height="34" rx="12" fill="#2563eb"/>
+  <text x="310" y="352" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">5. Kubernetes Cluster (Namespace: medsync)</text>
+
+  <rect x="52" y="382" width="165" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="134" y="405" fill="#1d4ed8" font-size="13" font-weight="700" text-anchor="middle">MedSync Pod #1</text>
+  <text x="134" y="425" fill="#334155" font-size="11" text-anchor="middle">Node.js/Express :3000</text>
+  <text x="134" y="443" fill="#334155" font-size="11" text-anchor="middle">/health · /metrics · /api</text>
+  <text x="134" y="460" fill="#334155" font-size="11" text-anchor="middle">Non-root UID 1000</text>
+
+  <rect x="235" y="382" width="165" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="317" y="405" fill="#1d4ed8" font-size="13" font-weight="700" text-anchor="middle">MedSync Pod #2</text>
+  <text x="317" y="425" fill="#334155" font-size="11" text-anchor="middle">Node.js/Express :3000</text>
+  <text x="317" y="443" fill="#334155" font-size="11" text-anchor="middle">RollingUpdate (0 unavail)</text>
+  <text x="317" y="460" fill="#334155" font-size="11" text-anchor="middle">Liveness + Readiness</text>
+
+  <rect x="418" y="382" width="152" height="90" rx="8" fill="#f8fafc" stroke="#64748b"/>
+  <text x="494" y="405" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">K8s Resources</text>
+  <text x="494" y="425" fill="#334155" font-size="11" text-anchor="middle">Service (NodePort 30080)</text>
+  <text x="494" y="443" fill="#334155" font-size="11" text-anchor="middle">Ingress + ConfigMap</text>
+  <text x="494" y="460" fill="#334155" font-size="11" text-anchor="middle">Secret (medsync-secret)</text>
+
+  <rect x="52" y="490" width="518" height="75" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="68" y="514" fill="#0f172a" font-size="13" font-weight="700">MedSync MVP Capabilities (Phase-1 Idea Implemented)</text>
+  <text x="68" y="535" fill="#334155" font-size="12">• Auto 10-step pre-op readiness checklists · Explainable cancellation risk score (0–100)</text>
+  <text x="68" y="554" fill="#334155" font-size="12">• Post-discharge home check-in triage (OK / WATCH / RECALL_SURGEON) · /api/simulate-error</text>
+
+  <!-- Stage 6: Observability Stack -->
+  <rect x="635" y="330" width="535" height="255" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="635" y="330" width="535" height="34" rx="12" fill="#e11d48"/>
+  <text x="902" y="352" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">6. Full-Stack Observability (Prometheus · Loki · Grafana)</text>
+
+  <rect x="655" y="382" width="155" height="88" rx="8" fill="#fff1f2" stroke="#f43f5e"/>
+  <text x="732" y="405" fill="#be123c" font-size="13" font-weight="700" text-anchor="middle">Prometheus</text>
+  <text x="732" y="425" fill="#334155" font-size="11" text-anchor="middle">Scrapes /metrics (15s)</text>
+  <text x="732" y="442" fill="#334155" font-size="11" text-anchor="middle">ServiceMonitor +</text>
+  <text x="732" y="458" fill="#334155" font-size="11" text-anchor="middle">5xx &gt; 5% Alert Rule</text>
+
+  <rect x="825" y="382" width="155" height="88" rx="8" fill="#fff1f2" stroke="#f43f5e"/>
+  <text x="902" y="405" fill="#be123c" font-size="13" font-weight="700" text-anchor="middle">Loki + Promtail</text>
+  <text x="902" y="425" fill="#334155" font-size="11" text-anchor="middle">Collects pod stdout</text>
+  <text x="902" y="442" fill="#334155" font-size="11" text-anchor="middle">and stderr logs</text>
+  <text x="902" y="458" fill="#334155" font-size="11" text-anchor="middle">centrally across cluster</text>
+
+  <rect x="995" y="382" width="155" height="88" rx="8" fill="#fff1f2" stroke="#f43f5e"/>
+  <text x="1072" y="405" fill="#be123c" font-size="13" font-weight="700" text-anchor="middle">Grafana</text>
+  <text x="1072" y="425" fill="#334155" font-size="11" text-anchor="middle">Req Rate &amp; P95/P99</text>
+  <text x="1072" y="442" fill="#334155" font-size="11" text-anchor="middle">5xx % · CPU/Memory</text>
+  <text x="1072" y="458" fill="#334155" font-size="11" text-anchor="middle">Live Loki Log Panel</text>
+
+  <rect x="655" y="490" width="495" height="75" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="672" y="514" fill="#0f172a" font-size="13" font-weight="700">Alerting &amp; Dashboards (100% Free-Tier Stack)</text>
+  <text x="672" y="535" fill="#334155" font-size="12">• Alert: HighHttp5xxErrorRate triggers when HTTP 5xx &gt; 5% for 2 minutes</text>
+  <text x="672" y="554" fill="#334155" font-size="12">• Exported Dashboard JSON: monitoring/grafana/dashboards/medsync.json</text>
+
+  <!-- Arrows -->
+  <line x1="240" y1="182" x2="281" y2="182" stroke="#1e3a5f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="615" y1="182" x2="656" y2="182" stroke="#1e3a5f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="770" y1="270" x2="494" y2="326" stroke="#1e3a5f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="450" y1="270" x2="310" y2="326" stroke="#1e3a5f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="590" y1="425" x2="631" y2="425" stroke="#1e3a5f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="570" y1="382" x2="925" y2="215" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+</svg>

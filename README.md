@@ -6,6 +6,8 @@ MedSync gives hospitals auto‑generated 10‑step pre‑op readiness checklists
 
 ## Architecture
 
+![MedSync End-to-End DevOps Architecture](docs/architecture.svg)
+
 ```mermaid
 flowchart LR
   Dev[Developer] -->|feature branch + PR| GH[GitHub repo]
