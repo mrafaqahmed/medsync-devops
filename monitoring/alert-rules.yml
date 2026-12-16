@@ -1,0 +1,13 @@
+groups:
+  - name: medsync-alerts
+    rules:
+      - alert: HighHttp5xxErrorRate
+        expr: |
+          sum(rate(http_requests_total{status=~"5.."}[2m]))
+            / clamp_min(sum(rate(http_requests_total[2m])), 0.0001) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "MedSync 5xx error rate above 5% for 2 minutes"
+          description: "Current 5xx ratio: {{ $value | humanizePercentage }}"

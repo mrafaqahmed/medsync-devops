@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: medsync
+    folder: MedSync
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

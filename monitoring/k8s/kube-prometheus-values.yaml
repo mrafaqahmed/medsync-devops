@@ -1,0 +1,14 @@
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+grafana:
+  adminPassword: "change-me-locally"   # override: --set grafana.adminPassword=$GRAFANA_PASSWORD
+  sidecar:
+    dashboards: { enabled: true, label: grafana_dashboard }
+  additionalDataSources:
+    - name: Loki
+      type: loki
+      uid: loki
+      access: proxy
+      url: http://loki:3100

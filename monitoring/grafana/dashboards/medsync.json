@@ -1,0 +1,32 @@
+{
+  "title": "MedSync Observability",
+  "uid": "medsync-main",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-30m", "to": "now" },
+  "panels": [
+    { "id": 1, "type": "timeseries", "title": "HTTP Request Rate (req/s)", "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "sum(rate(http_requests_total[1m])) by (route)", "legendFormat": "{{route}}" } ] },
+    { "id": 2, "type": "timeseries", "title": "Latency P95 / P99 (s)", "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))", "legendFormat": "P95" },
+        { "refId": "B", "expr": "histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))", "legendFormat": "P99" } ] },
+    { "id": 3, "type": "timeseries", "title": "5xx Error Rate (%)", "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "percent" }, "overrides": [] },
+      "targets": [ { "refId": "A", "expr": "100 * sum(rate(http_requests_total{status=~\"5..\"}[2m])) / clamp_min(sum(rate(http_requests_total[2m])), 0.0001)", "legendFormat": "5xx %" } ] },
+    { "id": 4, "type": "timeseries", "title": "CPU (cores) & Memory (MB) - app", "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "rate(process_cpu_seconds_total{job=~\"medsync.*\"}[1m])", "legendFormat": "CPU {{instance}}" },
+        { "refId": "B", "expr": "process_resident_memory_bytes{job=~\"medsync.*\"} / 1024 / 1024", "legendFormat": "Mem MB {{instance}}" } ] },
+    { "id": 5, "type": "logs", "title": "Live Loki Log Stream", "gridPos": { "h": 10, "w": 24, "x": 0, "y": 16 },
+      "datasource": { "type": "loki", "uid": "loki" },
+      "options": { "showTime": true, "enableLogDetails": true, "sortOrder": "Descending" },
+      "targets": [ { "refId": "A", "expr": "{service=~\"app|medsync\"} |~ \"(?i)$search\"" } ] }
+  ],
+  "templating": { "list": [ { "name": "search", "type": "textbox", "label": "Log search", "query": "" } ] }
+}
