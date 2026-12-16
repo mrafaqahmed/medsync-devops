@@ -89,7 +89,7 @@ jobs:
         run: |
           kubectl -n medsync create secret generic medsync-secret --from-literal=DB_URL="${{ secrets.DB_URL }}" --dry-run=client -o yaml | kubectl apply -f -
       - name: Wait for rolling update
-        run: kubectl -n medsync rollout status deployment/medsync --timeout=240s
+        run: kubectl -n medsync rollout status deployment/medsync --timeout=420s
       - name: Verify live version
         run: |
           Start-Sleep -Seconds 5
