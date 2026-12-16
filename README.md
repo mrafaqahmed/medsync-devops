@@ -72,6 +72,10 @@ Edit [`src/version.js`](src/version.js) → `App Version: v1.0.1 - Live Change V
 * **Dashboard** (`monitoring/grafana/dashboards/medsync.json`): request rate, P95/P99 latency, 5xx %, CPU/Memory, live Loki log search.
 * **Alert**: `HighHttp5xxErrorRate` – 5xx ratio > 5% for 2 min (`monitoring/alert-rules.yml`, `k8s/monitoring-crds.yaml`). Trigger it: `for /l %i in (1,1,200) do curl http://localhost:3000/api/simulate-error`.
 
+![Grafana Live Metrics Dashboard](docs/grafana-metrics.png)
+
+![Grafana Live Loki Log Stream](docs/grafana-loki-logs.png)
+
 ## Security
 No secrets in the repo (Secret manifest is a placeholder; real values come from GitHub Secrets), non‑root containers, Trivy scan fails the build on CRITICAL CVEs.
 
