@@ -2,7 +2,8 @@
 
 Team: **Afaq Ahmed (55241)**, **Usama bin Ahmed (56340)**  ·  Phase‑1 idea: MedSync (RIXON '26, Healthcare track)
 
-**Live Production URL:** https://medsync-devops.onrender.com · **Health:** https://medsync-devops.onrender.com/health · **Metrics:** https://medsync-devops.onrender.com/metrics
+**AWS EC2 Live URL:** http://34.234.93.8 · **Health:** http://34.234.93.8/health · **Metrics:** http://34.234.93.8/metrics  
+**Render Live URL:** https://medsync-devops.onrender.com · **Demo Video:** https://youtu.be/KG6oJIdQpyA
 
 MedSync gives hospitals auto‑generated 10‑step pre‑op readiness checklists, a cancellation‑risk score, and post‑discharge home check‑in triage (recall surgeon on red flags). This repo turns the idea into a containerised, Kubernetes‑deployed MVP with a full CI/CD pipeline and Prometheus/Grafana/Loki observability – 100% free tier.
 
