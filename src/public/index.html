@@ -3,51 +3,836 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MedSync - Perioperative Care Continuity</title>
+<title>MedSync — AI-Driven Perioperative Care Continuity</title>
 <style>
-  body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#1b2a41}
-  header{background:#0b5cab;color:#fff;padding:16px 24px}
-  main{max-width:960px;margin:20px auto;padding:0 16px}
-  .card{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px #0002}
-  .risk{float:right;padding:2px 10px;border-radius:12px;color:#fff;font-weight:600}
-  .low{background:#2e9e5b}.mid{background:#e0a100}.high{background:#d33}
-  li{margin:4px 0;cursor:pointer}.done{text-decoration:line-through;color:#888}
-  footer{text-align:center;padding:16px;color:#555}
-  input,select,button{padding:6px;margin:2px}
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --navy: #0f172a;
+    --navy-mid: #1e293b;
+    --teal: #0d9488;
+    --teal-dark: #0f766e;
+    --teal-soft: #ccfbf1;
+    --teal-bg: #f0fdfa;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 14px;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 6px 20px rgba(15,23,42,.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  body.rtl { direction: rtl; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0b192c 0%, #0f2942 60%, #0f4c5c 100%);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 20px rgba(15,23,42,.18);
+  }
+  .header-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo-box {
+    width: 42px; height: 42px; border-radius: 11px;
+    background: linear-gradient(135deg, #14b8a6, #0284c7);
+    display: grid; place-items: center;
+    box-shadow: 0 4px 12px rgba(20,184,166,.35);
+    flex-shrink: 0;
+  }
+  .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
+  .brand small { display: block; font-size: .76rem; color: #94a3b8; font-weight: 500; }
+
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+    padding: 6px 12px; border-radius: 999px; font-size: .78rem; color: #e2e8f0;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34,197,94,.25);
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.2);
+    padding: 7px 13px; border-radius: 9px; font-size: .8rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: .15s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.2); }
+  .btn-lang {
+    background: var(--teal); color: #fff; border: none;
+    padding: 7px 14px; border-radius: 9px; font-size: .82rem; font-weight: 700;
+    cursor: pointer; transition: .15s;
+  }
+  .btn-lang:hover { background: #14b8a6; }
+
+  /* Container */
+  .container { max-width: 1260px; margin: 22px auto 40px; padding: 0 22px; }
+
+  /* Role Bar */
+  .role-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+  }
+  .role-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    background: var(--surface); padding: 6px; border-radius: 12px;
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .role-tab {
+    border: none; background: transparent; padding: 8px 14px; border-radius: 8px;
+    font-size: .83rem; font-weight: 600; color: var(--muted); cursor: pointer; transition: .15s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .role-tab:hover { color: var(--text); background: var(--surface-soft); }
+  .role-tab.active { background: var(--navy); color: #fff; }
+  .role-persona { font-size: .82rem; color: var(--muted); font-weight: 500; }
+  .role-persona strong { color: var(--text); }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px;
+  }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .kpi-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--teal);
+  }
+  .kpi-card.warn::before { background: var(--amber); }
+  .kpi-card.danger::before { background: var(--red); }
+  .kpi-card.navy::before { background: var(--navy); }
+  .kpi-label { font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
+  .kpi-value { font-size: 1.8rem; font-weight: 800; margin: 4px 0 2px; letter-spacing: -.02em; }
+  .kpi-sub { font-size: .78rem; color: var(--muted); }
+
+  /* Journey Strip */
+  .journey {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 18px; margin-bottom: 22px; box-shadow: var(--shadow);
+  }
+  .journey-title { font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 10px; }
+  .journey-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .j-step {
+    background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 10px; font-size: .78rem;
+  }
+  .j-step b { display: block; color: var(--teal-dark); font-size: .72rem; }
+  .j-step span { font-weight: 700; color: var(--text); }
+
+  /* Main 2-column layout */
+  .workspace { display: grid; grid-template-columns: 330px 1fr; gap: 20px; align-items: start; }
+  .sidebar-stack { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 82px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  .card h2 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
+  .card-sub { margin: 0 0 16px; font-size: .82rem; color: var(--muted); }
+
+  /* Form */
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: .78rem; font-weight: 700; color: var(--navy-mid); margin-bottom: 5px; }
+  .field input, .field select {
+    width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 9px;
+    font-size: .88rem; font-family: inherit; background: #fff; color: var(--text);
+    transition: .15s;
+  }
+  .field input:focus, .field select:focus {
+    outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.15);
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .btn-primary {
+    width: 100%; background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    color: #fff; border: none; padding: 11px 16px; border-radius: 10px;
+    font-size: .88rem; font-weight: 700; cursor: pointer; transition: .15s;
+    box-shadow: 0 3px 10px rgba(13,148,136,.25);
+  }
+  .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: var(--surface-soft); color: var(--navy); border: 1px solid #cbd5e1;
+    padding: 8px 14px; border-radius: 9px; font-size: .82rem; font-weight: 700;
+    cursor: pointer; transition: .15s;
+  }
+  .btn-secondary:hover { background: #e2e8f0; }
+
+  /* Legend */
+  .legend-item { display: flex; align-items: center; gap: 10px; font-size: .8rem; margin-bottom: 8px; color: var(--muted); }
+  .swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Filter toolbar */
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .search-input {
+    flex: 1; min-width: 200px; padding: 9px 14px; border: 1px solid var(--border);
+    border-radius: 10px; font-size: .86rem; background: var(--surface); box-shadow: var(--shadow);
+  }
+  .search-input:focus { outline: none; border-color: var(--teal); }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    padding: 7px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; cursor: pointer;
+  }
+  .pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+  /* Patient Cards */
+  .patient-list { display: flex; flex-direction: column; gap: 16px; }
+  .p-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow); transition: .15s;
+  }
+  .p-card.high-border { border-left: 4px solid var(--red); }
+  .p-card.mid-border { border-left: 4px solid var(--amber); }
+  .p-card.low-border { border-left: 4px solid var(--green); }
+  body.rtl .p-card.high-border { border-left: 1px solid var(--border); border-right: 4px solid var(--red); }
+  body.rtl .p-card.mid-border { border-left: 1px solid var(--border); border-right: 4px solid var(--amber); }
+  body.rtl .p-card.low-border { border-left: 1px solid var(--border); border-right: 4px solid var(--green); }
+
+  .p-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .p-ident { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--teal-bg);
+    color: var(--teal-dark); font-weight: 800; font-size: .95rem;
+    display: grid; place-items: center; border: 1px solid var(--teal-soft); flex-shrink: 0;
+  }
+  .p-name { margin: 0; font-size: 1.08rem; font-weight: 800; }
+  .p-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .tag {
+    font-size: .73rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+    background: var(--surface-soft); border: 1px solid var(--border); color: var(--muted);
+  }
+  .tag.stage { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+
+  .risk-badge {
+    padding: 6px 12px; border-radius: 10px; font-size: .8rem; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .risk-low { background: var(--green-bg); color: var(--green); border: 1px solid #bbf7d0; }
+  .risk-mid { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
+  .risk-high { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
+
+  /* Progress bar */
+  .progress-wrap { margin-bottom: 12px; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .progress-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal), #22c55e); border-radius: 999px; transition: width .25s ease; }
+
+  /* Escalation Alert */
+  .escalation {
+    background: var(--amber-bg); border: 1px solid #fde68a; color: #92400e;
+    border-radius: 10px; padding: 9px 12px; font-size: .8rem; font-weight: 600;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .escalation.critical { background: var(--red-bg); border-color: #fecaca; color: #991b1b; }
+
+  /* 10-step checklist grid */
+  .tasks-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  .task-item {
+    display: flex; align-items: center; gap: 9px;
+    padding: 8px 11px; border: 1px solid var(--border); border-radius: 9px;
+    background: var(--surface-soft); cursor: pointer; font-size: .83rem; font-weight: 500;
+    transition: .12s; user-select: none;
+  }
+  .task-item:hover { border-color: var(--teal); background: var(--teal-bg); }
+  .task-item.done { background: var(--green-bg); border-color: #bbf7d0; color: #166534; }
+  .task-item.done .task-text { text-decoration: line-through; opacity: .82; }
+  .task-item.highlight { box-shadow: inset 0 0 0 1.5px var(--teal); }
+  .check-box {
+    width: 18px; height: 18px; border-radius: 5px; border: 2px solid #94a3b8;
+    display: grid; place-items: center; font-size: .72rem; flex-shrink: 0; background: #fff;
+  }
+  .task-item.done .check-box { background: var(--green); border-color: var(--green); color: #fff; }
+
+  /* Card Footer & Check-ins */
+  .p-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 12px;
+  }
+  .checkins-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: .77rem; color: var(--muted); }
+  .triage-chip {
+    padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: .72rem;
+  }
+  .triage-OK { background: var(--green-bg); color: var(--green); border: 1px solid #bbf7d0; }
+  .triage-WATCH { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
+  .triage-RECALL_SURGEON { background: var(--red); color: #fff; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,.55);
+    display: none; align-items: center; justify-content: center; z-index: 80; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; width: 100%; max-width: 440px;
+    padding: 22px; box-shadow: 0 20px 50px rgba(15,23,42,.3);
+  }
+  .modal h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .range-val { float: right; font-weight: 800; color: var(--teal-dark); }
+  body.rtl .range-val { float: left; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 22px; right: 22px; z-index: 90;
+    background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 11px;
+    font-size: .85rem; font-weight: 600; box-shadow: 0 10px 30px rgba(15,23,42,.28);
+    display: none; max-width: 360px;
+  }
+  .toast.show { display: block; }
+  .toast.danger { background: var(--red); }
+  .toast.success { background: var(--teal-dark); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border); background: var(--surface);
+    padding: 18px 22px; margin-top: 30px;
+  }
+  .footer-inner {
+    max-width: 1260px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; font-size: .82rem; color: var(--muted);
+  }
+  .version-pill {
+    background: var(--navy); color: #fff; padding: 5px 12px; border-radius: 8px;
+    font-family: Consolas, monospace; font-size: .8rem; font-weight: 700;
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .journey-steps { grid-template-columns: repeat(3, 1fr); }
+    .workspace { grid-template-columns: 1fr; }
+    .sidebar-stack { position: static; }
+  }
+  @media (max-width: 600px) {
+    .tasks-grid { grid-template-columns: 1fr; }
+    .journey-steps { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body>
-<header><h2>MedSync</h2><div>AI-driven perioperative care continuity</div></header>
-<main>
-  <div class="card">
-    <b>Add patient</b>
-    <input id="name" placeholder="Name"><input id="age" type="number" placeholder="Age">
-    <input id="com" type="number" placeholder="Comorbidities" value="0">
-    <button onclick="addPatient()">Create 10-step plan</button>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo-box" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="2 12 6 12 9 4 14 20 17 12 22 12"/>
+        </svg>
+      </div>
+      <div>
+        <h1>MedSync</h1>
+        <small id="t-subtitle">AI-Driven Perioperative Care Continuity System</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="status-pill"><span class="dot"></span><span id="t-live">Live Cluster</span></span>
+      <a class="btn-ghost" href="/health" target="_blank">/health</a>
+      <a class="btn-ghost" href="/metrics" target="_blank">/metrics</a>
+      <button class="btn-ghost" onclick="simulateError()" id="t-sim">Test 5xx Alert</button>
+      <button class="btn-lang" onclick="toggleLang()" id="langBtn">اردو</button>
+    </div>
   </div>
-  <div id="list"></div>
-</main>
-<footer id="version">loading...</footer>
+</header>
+
+<div class="container">
+  <!-- Role Switcher (Slide 7 Stakeholders) -->
+  <div class="role-bar">
+    <div class="role-tabs" id="roleTabs">
+      <button class="role-tab active" data-role="surgeon" onclick="setRole('surgeon')">Surgeon</button>
+      <button class="role-tab" data-role="anaesthetist" onclick="setRole('anaesthetist')">Anaesthetist</button>
+      <button class="role-tab" data-role="coordinator" onclick="setRole('coordinator')">Pre-op Coordinator</button>
+      <button class="role-tab" data-role="patient" onclick="setRole('patient')">Patient Portal</button>
+    </div>
+    <div class="role-persona" id="roleDesc"></div>
+  </div>
+
+  <!-- Live KPI Summary -->
+  <div class="kpi-grid">
+    <div class="kpi-card navy">
+      <div class="kpi-label" id="t-kpi-cases">Active Surgical Cases</div>
+      <div class="kpi-value" id="kpiCases">0</div>
+      <div class="kpi-sub" id="t-kpi-cases-sub">Tracked from listing to home recovery</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label" id="t-kpi-ready">Avg Pre-Op Readiness</div>
+      <div class="kpi-value" id="kpiReady">0%</div>
+      <div class="kpi-sub" id="t-kpi-ready-sub">10-step digital checklist completion</div>
+    </div>
+    <div class="kpi-card warn">
+      <div class="kpi-label" id="t-kpi-risk">High Cancellation Risk</div>
+      <div class="kpi-value" id="kpiHighRisk">0</div>
+      <div class="kpi-sub" id="t-kpi-risk-sub">AI score >= 70 (escalation active)</div>
+    </div>
+    <div class="kpi-card danger">
+      <div class="kpi-label" id="t-kpi-recalls">Surgeon Recalls</div>
+      <div class="kpi-value" id="kpiRecalls">0</div>
+      <div class="kpi-sub" id="t-kpi-recalls-sub">Triggered via post-discharge triage</div>
+    </div>
+  </div>
+
+  <!-- Six-Stage Journey Strip -->
+  <div class="journey">
+    <div class="journey-title" id="t-journey">Six-Stage Perioperative Patient Journey</div>
+    <div class="journey-steps">
+      <div class="j-step"><b>01</b><span id="t-j1">Listing</span></div>
+      <div class="j-step"><b>02</b><span id="t-j2">Preparation</span></div>
+      <div class="j-step"><b>03</b><span id="t-j3">Assessment</span></div>
+      <div class="j-step"><b>04</b><span id="t-j4">Surgery (OT)</span></div>
+      <div class="j-step"><b>05</b><span id="t-j5">Home Recovery</span></div>
+      <div class="j-step"><b>06</b><span id="t-j6">AI Triage</span></div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <!-- Left Sidebar -->
+    <div class="sidebar-stack">
+      <div class="card">
+        <h2 id="t-add-title">List New Surgical Patient</h2>
+        <p class="card-sub" id="t-add-sub">Auto-generates a 10-step readiness plan & AI cancellation risk score.</p>
+        <form onsubmit="addPatient(event)">
+          <div class="field">
+            <label for="name" id="t-lbl-name">Patient Full Name</label>
+            <input id="name" required placeholder="e.g. Ayesha Tariq">
+          </div>
+          <div class="field">
+            <label for="procedure" id="t-lbl-proc">Surgical Procedure</label>
+            <select id="procedure">
+              <option value="general">General Surgery (10-Step Plan)</option>
+              <option value="laparoscopic">Laparoscopic Cholecystectomy</option>
+              <option value="orthopedic">Orthopedic Joint Replacement</option>
+              <option value="cardiac">Cardiothoracic Procedure</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="age" id="t-lbl-age">Age (Years)</label>
+              <input id="age" type="number" min="1" max="120" required placeholder="54">
+            </div>
+            <div class="field">
+              <label for="com" id="t-lbl-com">Comorbidities</label>
+              <input id="com" type="number" min="0" max="10" value="0">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" id="t-btn-create">+ Create 10-Step Plan</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 id="t-legend-title">AI Risk & Escalation Engine</h2>
+        <p class="card-sub" id="t-legend-sub">Prevents morning-of OT cancellations via 72h / 24h / 12h alerts.</p>
+        <div class="legend-item"><span class="swatch" style="background:#16a34a"></span><span><b>0–34 Low Risk:</b> Cleared / On track for OT</span></div>
+        <div class="legend-item"><span class="swatch" style="background:#d97706"></span><span><b>35–69 Watch:</b> 72h–24h coordinator follow-up</span></div>
+        <div class="legend-item"><span class="swatch" style="background:#dc2626"></span><span><b>70–100 High Risk:</b> Immediate escalation required</span></div>
+      </div>
+    </div>
+
+    <!-- Right Patient Pipeline -->
+    <div>
+      <div class="toolbar">
+        <input class="search-input" id="searchBox" placeholder="Search patient by name or procedure..." oninput="render()">
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all" onclick="setFilter('all')" id="t-f-all">All</button>
+          <button class="pill" data-filter="high" onclick="setFilter('high')" id="t-f-high">High Risk</button>
+          <button class="pill" data-filter="ready" onclick="setFilter('ready')" id="t-f-ready">OT Ready</button>
+          <button class="pill" data-filter="recall" onclick="setFilter('recall')" id="t-f-recall">Recalls</button>
+        </div>
+      </div>
+      <div class="patient-list" id="list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Home Check-In Modal -->
+<div class="modal-backdrop" id="checkinModal">
+  <div class="modal">
+    <h3 id="modalTitle">Daily Post-Discharge Home Check-In</h3>
+    <p class="card-sub" id="modalPatient"></p>
+    <div class="field">
+      <label><span id="t-pain-lbl">Pain Level (0–10)</span> <span class="range-val" id="painVal">3 / 10</span></label>
+      <input type="range" id="painInput" min="0" max="10" step="1" value="3" oninput="document.getElementById('painVal').textContent=this.value+' / 10'">
+    </div>
+    <div class="field">
+      <label for="tempInput" id="t-temp-lbl">Body Temperature (°C)</label>
+      <input type="number" id="tempInput" step="0.1" min="34" max="43" value="37.0">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" style="flex:1" onclick="closeModal()" id="t-cancel">Cancel</button>
+      <button class="btn-primary" style="flex:2" onclick="submitCheckin()" id="t-submit-ci">Run AI Home Triage</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="footer-inner">
+    <div><strong>MedSync</strong> · RIXON '26 Track 03: Healthcare · Afaq Ahmed (55241) &amp; Usama bin Ahmed (56340)</div>
+    <div class="version-pill" id="version">Loading version...</div>
+  </div>
+</footer>
+
 <script>
-async function load(){
-  const ps = await (await fetch('/api/patients')).json();
-  document.getElementById('list').innerHTML = ps.map(p=>{
-    const c = p.risk<35?'low':p.risk<70?'mid':'high';
-    return `<div class="card"><span class="risk ${c}">Cancellation risk ${p.risk}</span>
-    <h3>${esc(p.name)} <small>(${p.age}y)</small></h3>
-    <ul>${p.tasks.map(t=>`<li class="${t.done?'done':''}" onclick="toggle(${p.id},${t.id})">${t.done?'&#9745;':'&#9744;'} ${t.title}</li>`).join('')}</ul>
-    <button onclick="checkin(${p.id})">Daily home check-in</button></div>`;}).join('');
+let patients = [];
+let currentRole = 'surgeon';
+let currentFilter = 'all';
+let lang = 'en';
+let activeCheckinId = null;
+
+const URDU_TASKS = {
+  'Registration verified': 'رجسٹریشن کی تصدیق مکمل',
+  'Surgeon consent signed': 'سرجن کا اجازت نامہ دستخط شدہ',
+  'Blood group & crossmatch': 'بلڈ گروپ اور کراس میچ',
+  'Blood donor arranged': 'خون کے عطیہ دہندہ کا انتظام',
+  'Lab reports uploaded': 'لیب رپورٹس اپ لوڈ ہو گئیں',
+  'ECG / chest X-ray': 'ای سی جی اور سینے کا ایکسرے',
+  'Anaesthetist assessment': 'اینستھیٹسٹ کا معائنہ',
+  'Fasting instructions confirmed': 'خالی پیٹ رہنے کی ہدایات کی تصدیق',
+  'Medication review': 'ادویات کا جائزہ',
+  'OT list confirmed': 'آپریشن تھیٹر لسٹ کی تصدیق'
+};
+
+const ROLE_INFO = {
+  surgeon: { en: 'Persona: <strong>Dr. Usama (Surgeon)</strong> — Lists surgical patients, monitors AI cancellation risks & handles recall alerts.', ur: 'کردار: <strong>ڈاکٹر اسامہ (سرجن)</strong> — مریضوں کی فہرست، خطرے کی پیش گوئی اور ایمرجنسی ریکال۔' },
+  anaesthetist: { en: 'Persona: <strong>Dr. Maham (Anaesthetist)</strong> — Reviews lab reports, ECG/X-ray, fitness & pre-op clearance.', ur: 'کردار: <strong>ڈاکٹر ماہم (اینستھیٹسٹ)</strong> — لیب رپورٹس، فٹنس اور آپریشن سے قبل کلیئرنس۔' },
+  coordinator: { en: 'Persona: <strong>Zeeshan (Pre-op Coordinator)</strong> — Tracks 10-step readiness, verifies reports & confirms OT list.', ur: 'کردار: <strong>ذیشان (پری آپ کوآرڈینیٹر)</strong> — 10 نکاتی تیاری، رپورٹس اور او ٹی لسٹ کی تصدیق۔' },
+  patient: { en: 'Persona: <strong>Qamar (Bilingual Patient Portal)</strong> — Easy checklist tracking & daily post-discharge home check-ins.', ur: 'کردار: <strong>قمر (مریض پورٹل)</strong> — اردو/انگلش چیک لسٹ اور گھر سے روزانہ چیک ان۔' }
+};
+
+const I18N = {
+  en: {
+    subtitle: 'AI-Driven Perioperative Care Continuity System',
+    live: 'Live Cluster',
+    sim: 'Test 5xx Alert',
+    kpiCases: 'Active Surgical Cases',
+    kpiCasesSub: 'Tracked from listing to home recovery',
+    kpiReady: 'Avg Pre-Op Readiness',
+    kpiReadySub: '10-step digital checklist completion',
+    kpiRisk: 'High Cancellation Risk',
+    kpiRiskSub: 'AI score >= 70 (escalation active)',
+    kpiRecalls: 'Surgeon Recalls',
+    kpiRecallsSub: 'Triggered via post-discharge triage',
+    journey: 'Six-Stage Perioperative Patient Journey',
+    j: ['Listing', 'Preparation', 'Assessment', 'Surgery (OT)', 'Home Recovery', 'AI Triage'],
+    addTitle: 'List New Surgical Patient',
+    addSub: 'Auto-generates a 10-step readiness plan & AI cancellation risk score.',
+    lblName: 'Patient Full Name', lblProc: 'Surgical Procedure', lblAge: 'Age (Years)', lblCom: 'Comorbidities',
+    btnCreate: '+ Create 10-Step Plan',
+    legendTitle: 'AI Risk & Escalation Engine',
+    legendSub: 'Prevents morning-of OT cancellations via 72h / 24h / 12h alerts.',
+    fAll: 'All', fHigh: 'High Risk', fReady: 'OT Ready', fRecall: 'Recalls',
+    checkinBtn: 'Daily Home Check-In',
+    cancel: 'Cancel', submitCi: 'Run AI Home Triage',
+    painLbl: 'Pain Level (0–10)', tempLbl: 'Body Temperature (°C)'
+  },
+  ur: {
+    subtitle: 'آپریشن سے پہلے اور بعد کی نگہداشت کا اے آئی نظام',
+    live: 'لائیو سسٹم',
+    sim: '5xx الرٹ ٹیسٹ',
+    kpiCases: 'فعال سرجیکل کیسز',
+    kpiCasesSub: 'لسٹنگ سے گھر میں صحت یابی تک',
+    kpiReady: 'اوسط پری آپ تیاری',
+    kpiReadySub: '10 نکاتی ڈیجیٹل چیک لسٹ',
+    kpiRisk: 'منسوخی کا زیادہ خطرہ',
+    kpiRiskSub: 'اسکور 70 یا زیادہ (فوری توجہ)',
+    kpiRecalls: 'سرجن ریکال الرٹس',
+    kpiRecallsSub: 'گھریلو چیک ان کے ذریعے',
+    journey: 'مریض کے علاج کے چھ مراحل',
+    j: ['لسٹنگ', 'تیاری', 'معائنہ', 'آپریشن', 'گھریلو بحالی', 'اے آئی ٹرائیج'],
+    addTitle: 'نیا سرجیکل مریض شامل کریں',
+    addSub: 'خودکار 10 نکاتی چیک لسٹ اور اے آئی رسک اسکور بناتا ہے۔',
+    lblName: 'مریض کا پورا نام', lblProc: 'آپریشن کی قسم', lblAge: 'عمر (سال)', lblCom: 'اضافی بیماریاں',
+    btnCreate: '+ 10 نکاتی پلان بنائیں',
+    legendTitle: 'اے آئی رسک اور الرٹ نظام',
+    legendSub: '72، 24 اور 12 گھنٹے پہلے الرٹ دے کر منسوخی روکتا ہے۔',
+    fAll: 'تمام', fHigh: 'زیادہ خطرہ', fReady: 'آپریشن تیار', fRecall: 'ریکال',
+    checkinBtn: 'روزانہ گھریلو چیک ان',
+    cancel: 'منسوخ', submitCi: 'اے آئی ٹرائیج چلائیں',
+    painLbl: 'درد کی شدت (0–10)', tempLbl: 'جسم کا درجہ حرارت (°C)'
+  }
+};
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
-function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-async function toggle(id,t){await fetch(`/api/patients/${id}/tasks/${t}`,{method:'PATCH',headers:{'content-type':'application/json'},body:'{}'});load();}
-async function addPatient(){
-  await fetch('/api/patients',{method:'POST',headers:{'content-type':'application/json'},
-    body:JSON.stringify({name:name.value,age:parseInt(age.value),comorbidities:parseInt(com.value)||0})});load();}
-async function checkin(id){
-  const pain=parseFloat(prompt('Pain level 0-10','3')), temp=parseFloat(prompt('Temperature C','37'));
-  const r=await (await fetch(`/api/patients/${id}/checkin`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({painLevel:pain,temperature:temp})})).json();
-  alert('Triage result: '+r.result);}
-fetch('/health').then(r=>r.json()).then(h=>{document.getElementById('version').textContent=h.version+' | build '+h.build;});
+
+function showToast(msg, type = 'success') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + type;
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.className = 'toast'; }, 3500);
+}
+
+function getStage(p) {
+  const done = p.tasks.filter(t => t.done).length;
+  const hasRecall = p.checkins.some(c => c.result === 'RECALL_SURGEON');
+  if (hasRecall) return lang === 'ur' ? '06 · فوری سرجن ریکال' : '06 · Triage Recall';
+  if (p.checkins.length > 0) return lang === 'ur' ? '05 · گھریلو بحالی' : '05 · Home Recovery';
+  if (done === 10) return lang === 'ur' ? '04 · آپریشن تیار' : '04 · OT Confirmed';
+  if (done >= 7) return lang === 'ur' ? '03 · اینستھیٹسٹ معائنہ' : '03 · Assessment';
+  if (done >= 2) return lang === 'ur' ? '02 · پری آپ تیاری' : '02 · Preparation';
+  return lang === 'ur' ? '01 · لسٹنگ' : '01 · Listing';
+}
+
+function isRoleHighlight(taskId) {
+  if (currentRole === 'anaesthetist') return [5, 6, 7, 8, 9].includes(taskId);
+  if (currentRole === 'coordinator') return [1, 3, 4, 10].includes(taskId);
+  return false;
+}
+
+function setRole(role) {
+  currentRole = role;
+  document.querySelectorAll('.role-tab').forEach(b => b.classList.toggle('active', b.dataset.role === role));
+  document.getElementById('roleDesc').innerHTML = ROLE_INFO[role][lang];
+  render();
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  document.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+  render();
+}
+
+function toggleLang() {
+  lang = lang === 'en' ? 'ur' : 'en';
+  document.body.classList.toggle('rtl', lang === 'ur');
+  document.getElementById('langBtn').textContent = lang === 'en' ? 'اردو' : 'English';
+  const t = I18N[lang];
+  const map = {
+    't-subtitle': t.subtitle, 't-live': t.live, 't-sim': t.sim,
+    't-kpi-cases': t.kpiCases, 't-kpi-cases-sub': t.kpiCasesSub,
+    't-kpi-ready': t.kpiReady, 't-kpi-ready-sub': t.kpiReadySub,
+    't-kpi-risk': t.kpiRisk, 't-kpi-risk-sub': t.kpiRiskSub,
+    't-kpi-recalls': t.kpiRecalls, 't-kpi-recalls-sub': t.kpiRecallsSub,
+    't-journey': t.journey, 't-add-title': t.addTitle, 't-add-sub': t.addSub,
+    't-lbl-name': t.lblName, 't-lbl-proc': t.lblProc, 't-lbl-age': t.lblAge, 't-lbl-com': t.lblCom,
+    't-btn-create': t.btnCreate, 't-legend-title': t.legendTitle, 't-legend-sub': t.legendSub,
+    't-f-all': t.fAll, 't-f-high': t.fHigh, 't-f-ready': t.fReady, 't-f-recall': t.fRecall,
+    't-cancel': t.cancel, 't-submit-ci': t.submitCi, 't-pain-lbl': t.painLbl, 't-temp-lbl': t.tempLbl
+  };
+  Object.entries(map).forEach(([id, val]) => { const el = document.getElementById(id); if (el) el.textContent = val; });
+  t.j.forEach((lbl, idx) => { const el = document.getElementById('t-j' + (idx + 1)); if (el) el.textContent = lbl; });
+  document.getElementById('roleDesc').innerHTML = ROLE_INFO[currentRole][lang];
+  render();
+}
+
+function updateKPIs() {
+  document.getElementById('kpiCases').textContent = patients.length;
+  const totalTasks = patients.reduce((a, p) => a + p.tasks.length, 0);
+  const doneTasks = patients.reduce((a, p) => a + p.tasks.filter(t => t.done).length, 0);
+  document.getElementById('kpiReady').textContent = totalTasks ? Math.round((doneTasks / totalTasks) * 100) + '%' : '0%';
+  document.getElementById('kpiHighRisk').textContent = patients.filter(p => p.risk >= 70).length;
+  document.getElementById('kpiRecalls').textContent = patients.reduce((a, p) => a + p.checkins.filter(c => c.result === 'RECALL_SURGEON').length, 0);
+}
+
+function render() {
+  updateKPIs();
+  const q = (document.getElementById('searchBox').value || '').toLowerCase();
+  const filtered = patients.filter(p => {
+    const matchQ = p.name.toLowerCase().includes(q) || (p.procedure || '').toLowerCase().includes(q);
+    if (!matchQ) return false;
+    if (currentFilter === 'high') return p.risk >= 70;
+    if (currentFilter === 'ready') return p.tasks.every(t => t.done);
+    if (currentFilter === 'recall') return p.checkins.some(c => c.result === 'RECALL_SURGEON');
+    return true;
+  });
+
+  const listEl = document.getElementById('list');
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted)">No patients match the current filter.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(p => {
+    const doneCount = p.tasks.filter(t => t.done).length;
+    const pct = Math.round((doneCount / p.tasks.length) * 100);
+    const tier = p.risk < 35 ? 'low' : p.risk < 70 ? 'mid' : 'high';
+    const initials = p.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    const hasRecall = p.checkins.some(c => c.result === 'RECALL_SURGEON');
+
+    let alertBanner = '';
+    if (hasRecall) {
+      alertBanner = `<div class="escalation critical">🚨 ${lang === 'ur' ? 'فوری سرجن ریکال: گھریلو چیک ان میں خطرناک علامات پائی گئیں!' : 'SURGEON RECALL ACTIVE: High-severity post-discharge symptom reported!'}</div>`;
+    } else if (p.risk >= 70) {
+      alertBanner = `<div class="escalation">⚠️ ${lang === 'ur' ? '24 گھنٹے الرٹ: نامکمل تیاری کی وجہ سے آپریشن منسوخی کا زیادہ خطرہ۔' : '24h Escalation Alert: Incomplete readiness tasks place OT slot at cancellation risk.'}</div>`;
+    }
+
+    const checkinsHtml = p.checkins.length
+      ? p.checkins.slice(-3).map(c => `<span class="triage-chip triage-${c.result}">${c.result} (P:${c.painLevel}, ${c.temperature}°C)</span>`).join('')
+      : `<span>${lang === 'ur' ? 'ابھی کوئی گھریلو چیک ان نہیں' : 'No post-discharge check-ins yet'}</span>`;
+
+    return `
+      <div class="p-card ${tier}-border">
+        <div class="p-head">
+          <div class="p-ident">
+            <div class="avatar">${esc(initials)}</div>
+            <div>
+              <h3 class="p-name">${esc(p.name)}</h3>
+              <div class="p-meta">
+                <span class="tag">${p.age} yrs</span>
+                <span class="tag">${esc(p.procedure || 'general')}</span>
+                <span class="tag">${p.comorbidities} comorbidities</span>
+                <span class="tag stage">${getStage(p)}</span>
+              </div>
+            </div>
+          </div>
+          <span class="risk-badge risk-${tier}">AI Risk: ${p.risk}/100</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>${lang === 'ur' ? 'پری آپ تیاری' : 'Pre-Op Readiness Progress'}</span>
+            <span>${doneCount}/${p.tasks.length} (${pct}%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+
+        ${alertBanner}
+
+        <div class="tasks-grid">
+          ${p.tasks.map(t => {
+            const label = lang === 'ur' && URDU_TASKS[t.title] ? URDU_TASKS[t.title] : t.title;
+            return `
+              <div class="task-item ${t.done ? 'done' : ''} ${isRoleHighlight(t.id) ? 'highlight' : ''}" onclick="toggle(${p.id},${t.id})">
+                <span class="check-box">${t.done ? '✓' : ''}</span>
+                <span class="task-text">${esc(label)}</span>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <div class="p-foot">
+          <div class="checkins-row">${checkinsHtml}</div>
+          <button class="btn-secondary" onclick="openCheckin(${p.id}, '${esc(p.name).replace(/'/g, "\\'")}')">🩺 ${I18N[lang].checkinBtn}</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function load() {
+  const res = await fetch('/api/patients');
+  patients = await res.json();
+  render();
+}
+
+async function toggle(id, taskId) {
+  const res = await fetch(`/api/patients/${id}/tasks/${taskId}`, {
+    method: 'PATCH', headers: { 'content-type': 'application/json' }, body: '{}'
+  });
+  if (res.ok) {
+    const updated = await res.json();
+    patients = patients.map(p => p.id === updated.id ? updated : p);
+    render();
+  }
+}
+
+async function addPatient(e) {
+  e.preventDefault();
+  const nameEl = document.getElementById('name');
+  const ageEl = document.getElementById('age');
+  const comEl = document.getElementById('com');
+  const procEl = document.getElementById('procedure');
+  const res = await fetch('/api/patients', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      name: nameEl.value.trim(),
+      procedure: procEl.value,
+      age: parseInt(ageEl.value, 10),
+      comorbidities: parseInt(comEl.value, 10) || 0
+    })
+  });
+  if (res.ok) {
+    const created = await res.json();
+    patients.unshift(created);
+    nameEl.value = ''; ageEl.value = ''; comEl.value = '0';
+    render();
+    showToast(`Added ${created.name} with 10-step readiness plan!`, 'success');
+  } else {
+    showToast('Please enter a valid patient name and age.', 'danger');
+  }
+}
+
+function openCheckin(id, name) {
+  activeCheckinId = id;
+  document.getElementById('modalPatient').textContent = name;
+  document.getElementById('painInput').value = 3;
+  document.getElementById('painVal').textContent = '3 / 10';
+  document.getElementById('tempInput').value = '37.0';
+  document.getElementById('checkinModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('checkinModal').classList.remove('open');
+  activeCheckinId = null;
+}
+
+async function submitCheckin() {
+  if (!activeCheckinId) return;
+  const painLevel = parseFloat(document.getElementById('painInput').value);
+  const temperature = parseFloat(document.getElementById('tempInput').value);
+  const res = await fetch(`/api/patients/${activeCheckinId}/checkin`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ painLevel, temperature })
+  });
+  if (res.ok) {
+    const data = await res.json();
+    closeModal();
+    await load();
+    if (data.result === 'RECALL_SURGEON') {
+      showToast('🚨 Triage: RECALL_SURGEON triggered! Immediate review required.', 'danger');
+    } else if (data.result === 'WATCH') {
+      showToast('⚠️ Triage: WATCH — Schedule coordinator follow-up.', 'success');
+    } else {
+      showToast('✅ Triage: OK — Recovery progressing normally.', 'success');
+    }
+  }
+}
+
+async function simulateError() {
+  await fetch('/api/simulate-error');
+  showToast('HTTP 500 error emitted to /metrics for Prometheus alert testing.', 'danger');
+}
+
+fetch('/health')
+  .then(r => r.json())
+  .then(h => { document.getElementById('version').textContent = h.version + ' | build ' + h.build; })
+  .catch(() => { document.getElementById('version').textContent = 'Health check unavailable'; });
+
+setRole('surgeon');
 load();
 </script>
 </body>
