@@ -15,6 +15,8 @@
     --teal-dark: #0f766e;
     --teal-soft: #ccfbf1;
     --teal-bg: #f0fdfa;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
     --amber: #d97706;
     --amber-bg: #fffbeb;
     --red: #dc2626;
@@ -41,299 +43,261 @@
   header {
     background: linear-gradient(135deg, #0b192c 0%, #0f2942 60%, #0f4c5c 100%);
     color: #fff;
-    position: sticky;
-    top: 0;
-    z-index: 40;
+    position: sticky; top: 0; z-index: 40;
     box-shadow: 0 4px 20px rgba(15,23,42,.18);
   }
   .header-inner {
-    max-width: 1260px;
-    margin: 0 auto;
-    padding: 14px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
+    max-width: 1280px; margin: 0 auto; padding: 13px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
   }
   .brand { display: flex; align-items: center; gap: 12px; }
   .logo-box {
     width: 42px; height: 42px; border-radius: 11px;
     background: linear-gradient(135deg, #14b8a6, #0284c7);
     display: grid; place-items: center;
-    box-shadow: 0 4px 12px rgba(20,184,166,.35);
-    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(20,184,166,.35); flex-shrink: 0;
   }
   .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
-  .brand small { display: block; font-size: .76rem; color: #94a3b8; font-weight: 500; }
+  .brand small { display: block; font-size: .75rem; color: #94a3b8; font-weight: 500; }
 
   .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .status-pill {
     display: inline-flex; align-items: center; gap: 7px;
     background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
-    padding: 6px 12px; border-radius: 999px; font-size: .78rem; color: #e2e8f0;
+    padding: 6px 12px; border-radius: 999px; font-size: .76rem; color: #e2e8f0;
   }
-  .dot {
-    width: 8px; height: 8px; border-radius: 50%; background: #22c55e;
-    box-shadow: 0 0 0 3px rgba(34,197,94,.25);
-  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.25); }
   .btn-ghost {
     background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.2);
-    padding: 7px 13px; border-radius: 9px; font-size: .8rem; font-weight: 600;
+    padding: 7px 12px; border-radius: 9px; font-size: .79rem; font-weight: 600;
     cursor: pointer; text-decoration: none; transition: .15s;
   }
   .btn-ghost:hover { background: rgba(255,255,255,.2); }
   .btn-lang {
     background: var(--teal); color: #fff; border: none;
-    padding: 7px 14px; border-radius: 9px; font-size: .82rem; font-weight: 700;
-    cursor: pointer; transition: .15s;
+    padding: 7px 14px; border-radius: 9px; font-size: .82rem; font-weight: 700; cursor: pointer;
   }
   .btn-lang:hover { background: #14b8a6; }
 
-  /* Container */
-  .container { max-width: 1260px; margin: 22px auto 40px; padding: 0 22px; }
-
-  /* Role Bar */
-  .role-bar {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+  /* Role Navigation Bar */
+  .nav-shell {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(15,23,42,.04);
   }
-  .role-tabs {
-    display: flex; gap: 8px; flex-wrap: wrap;
-    background: var(--surface); padding: 6px; border-radius: 12px;
-    border: 1px solid var(--border); box-shadow: var(--shadow);
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto; padding: 10px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
   }
+  .role-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
   .role-tab {
-    border: none; background: transparent; padding: 8px 14px; border-radius: 8px;
-    font-size: .83rem; font-weight: 600; color: var(--muted); cursor: pointer; transition: .15s;
-    display: flex; align-items: center; gap: 6px;
+    border: 1px solid transparent; background: transparent; padding: 9px 15px; border-radius: 10px;
+    font-size: .84rem; font-weight: 700; color: var(--muted); cursor: pointer; transition: .15s;
+    display: inline-flex; align-items: center; gap: 7px;
   }
-  .role-tab:hover { color: var(--text); background: var(--surface-soft); }
-  .role-tab.active { background: var(--navy); color: #fff; }
-  .role-persona { font-size: .82rem; color: var(--muted); font-weight: 500; }
+  .role-tab:hover { color: var(--text); background: var(--surface-soft); border-color: var(--border); }
+  .role-tab.active { background: var(--navy); color: #fff; box-shadow: 0 3px 10px rgba(15,23,42,.18); }
+  .role-badge {
+    background: var(--red); color: #fff; font-size: .68rem; padding: 1px 6px; border-radius: 999px; font-weight: 800;
+  }
+  .role-persona { font-size: .82rem; color: var(--muted); }
   .role-persona strong { color: var(--text); }
 
+  /* Main container */
+  .container { max-width: 1280px; margin: 22px auto 40px; padding: 0 22px; }
+
   /* KPI Grid */
-  .kpi-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px;
-  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
   .kpi-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 16px 18px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    padding: 15px 18px; box-shadow: var(--shadow); position: relative; overflow: hidden;
   }
-  .kpi-card::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--teal);
-  }
+  .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--teal); }
   .kpi-card.warn::before { background: var(--amber); }
   .kpi-card.danger::before { background: var(--red); }
   .kpi-card.navy::before { background: var(--navy); }
-  .kpi-label { font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
-  .kpi-value { font-size: 1.8rem; font-weight: 800; margin: 4px 0 2px; letter-spacing: -.02em; }
-  .kpi-sub { font-size: .78rem; color: var(--muted); }
+  .kpi-label { font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
+  .kpi-value { font-size: 1.75rem; font-weight: 800; margin: 4px 0 2px; letter-spacing: -.02em; }
+  .kpi-sub { font-size: .77rem; color: var(--muted); }
 
-  /* Journey Strip */
-  .journey {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 14px 18px; margin-bottom: 22px; box-shadow: var(--shadow);
-  }
-  .journey-title { font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 10px; }
-  .journey-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-  .j-step {
-    background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px;
-    padding: 8px 10px; font-size: .78rem;
-  }
-  .j-step b { display: block; color: var(--teal-dark); font-size: .72rem; }
-  .j-step span { font-weight: 700; color: var(--text); }
-
-  /* Main 2-column layout */
-  .workspace { display: grid; grid-template-columns: 330px 1fr; gap: 20px; align-items: start; }
-  .sidebar-stack { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 82px; }
-
+  /* Common cards & forms */
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 20px; box-shadow: var(--shadow);
   }
   .card h2 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
-  .card-sub { margin: 0 0 16px; font-size: .82rem; color: var(--muted); }
+  .card-sub { margin: 0 0 14px; font-size: .82rem; color: var(--muted); }
 
-  /* Form */
-  .field { margin-bottom: 12px; }
-  .field label { display: block; font-size: .78rem; font-weight: 700; color: var(--navy-mid); margin-bottom: 5px; }
-  .field input, .field select {
-    width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 9px;
-    font-size: .88rem; font-family: inherit; background: #fff; color: var(--text);
-    transition: .15s;
+  .workspace { display: grid; grid-template-columns: 335px 1fr; gap: 20px; align-items: start; }
+  .workspace-2col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start; }
+  .sidebar-stack { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 76px; }
+
+  .field { margin-bottom: 11px; }
+  .field label { display: block; font-size: .78rem; font-weight: 700; color: var(--navy-mid); margin-bottom: 4px; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 9px;
+    font-size: .86rem; font-family: inherit; background: #fff; color: var(--text);
   }
-  .field input:focus, .field select:focus {
+  .field input:focus, .field select:focus, .field textarea:focus {
     outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.15);
   }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   .btn-primary {
-    width: 100%; background: linear-gradient(135deg, var(--teal), var(--teal-dark));
-    color: #fff; border: none; padding: 11px 16px; border-radius: 10px;
-    font-size: .88rem; font-weight: 700; cursor: pointer; transition: .15s;
-    box-shadow: 0 3px 10px rgba(13,148,136,.25);
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    color: #fff; border: none; padding: 10px 15px; border-radius: 10px;
+    font-size: .85rem; font-weight: 700; cursor: pointer; transition: .15s;
+    box-shadow: 0 3px 10px rgba(13,148,136,.22);
   }
-  .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
-
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-full { width: 100%; }
   .btn-secondary {
     background: var(--surface-soft); color: var(--navy); border: 1px solid #cbd5e1;
-    padding: 8px 14px; border-radius: 9px; font-size: .82rem; font-weight: 700;
-    cursor: pointer; transition: .15s;
+    padding: 8px 13px; border-radius: 9px; font-size: .81rem; font-weight: 700; cursor: pointer;
   }
   .btn-secondary:hover { background: #e2e8f0; }
+  .btn-green { background: var(--green); color: #fff; border: none; padding: 8px 14px; border-radius: 9px; font-size: .81rem; font-weight: 700; cursor: pointer; }
+  .btn-red { background: var(--red); color: #fff; border: none; padding: 8px 14px; border-radius: 9px; font-size: .81rem; font-weight: 700; cursor: pointer; }
 
-  /* Legend */
-  .legend-item { display: flex; align-items: center; gap: 10px; font-size: .8rem; margin-bottom: 8px; color: var(--muted); }
-  .swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-
-  /* Filter toolbar */
-  .toolbar {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+  /* Journey Strip */
+  .journey {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 13px 18px; margin-bottom: 20px; box-shadow: var(--shadow);
   }
+  .journey-title { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 9px; }
+  .journey-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .j-step { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px; font-size: .78rem; }
+  .j-step b { display: block; color: var(--teal-dark); font-size: .7rem; }
+  .j-step span { font-weight: 700; }
+
+  /* Tags & Badges */
+  .tag {
+    display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+    background: var(--surface-soft); border: 1px solid var(--border); color: var(--muted);
+  }
+  .tag.stage { background: var(--blue-bg); color: #1d4ed8; border-color: #bfdbfe; }
+  .tag.ai { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+  .tag.cleared { background: var(--green-bg); color: var(--green); border-color: #bbf7d0; }
+  .tag.deferred { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
+  .tag.pending { background: var(--amber-bg); color: var(--amber); border-color: #fde68a; }
+
+  .risk-badge { padding: 6px 12px; border-radius: 10px; font-size: .79rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+  .risk-LOW { background: var(--green-bg); color: var(--green); border: 1px solid #bbf7d0; }
+  .risk-MEDIUM { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
+  .risk-HIGH { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
+
+  /* Patient cards */
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
   .search-input {
     flex: 1; min-width: 200px; padding: 9px 14px; border: 1px solid var(--border);
-    border-radius: 10px; font-size: .86rem; background: var(--surface); box-shadow: var(--shadow);
+    border-radius: 10px; font-size: .85rem; background: var(--surface); box-shadow: var(--shadow);
   }
-  .search-input:focus { outline: none; border-color: var(--teal); }
   .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-  .pill {
-    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-    padding: 7px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; cursor: pointer;
-  }
+  .pill { border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 7px 12px; border-radius: 999px; font-size: .77rem; font-weight: 700; cursor: pointer; }
   .pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
 
-  /* Patient Cards */
-  .patient-list { display: flex; flex-direction: column; gap: 16px; }
-  .p-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 20px; box-shadow: var(--shadow); transition: .15s;
-  }
-  .p-card.high-border { border-left: 4px solid var(--red); }
-  .p-card.mid-border { border-left: 4px solid var(--amber); }
-  .p-card.low-border { border-left: 4px solid var(--green); }
-  body.rtl .p-card.high-border { border-left: 1px solid var(--border); border-right: 4px solid var(--red); }
-  body.rtl .p-card.mid-border { border-left: 1px solid var(--border); border-right: 4px solid var(--amber); }
-  body.rtl .p-card.low-border { border-left: 1px solid var(--border); border-right: 4px solid var(--green); }
+  .stack-list { display: flex; flex-direction: column; gap: 16px; }
+  .p-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .p-card.HIGH { border-left: 4px solid var(--red); }
+  .p-card.MEDIUM { border-left: 4px solid var(--amber); }
+  .p-card.LOW { border-left: 4px solid var(--green); }
+  body.rtl .p-card.HIGH { border-left: 1px solid var(--border); border-right: 4px solid var(--red); }
+  body.rtl .p-card.MEDIUM { border-left: 1px solid var(--border); border-right: 4px solid var(--amber); }
+  body.rtl .p-card.LOW { border-left: 1px solid var(--border); border-right: 4px solid var(--green); }
 
-  .p-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .p-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
   .p-ident { display: flex; align-items: center; gap: 12px; }
   .avatar {
-    width: 44px; height: 44px; border-radius: 12px; background: var(--teal-bg);
-    color: var(--teal-dark); font-weight: 800; font-size: .95rem;
-    display: grid; place-items: center; border: 1px solid var(--teal-soft); flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 12px; background: var(--teal-bg); color: var(--teal-dark);
+    font-weight: 800; font-size: .95rem; display: grid; place-items: center; border: 1px solid var(--teal-soft); flex-shrink: 0;
   }
   .p-name { margin: 0; font-size: 1.08rem; font-weight: 800; }
   .p-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
-  .tag {
-    font-size: .73rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
-    background: var(--surface-soft); border: 1px solid var(--border); color: var(--muted);
-  }
-  .tag.stage { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
 
-  .risk-badge {
-    padding: 6px 12px; border-radius: 10px; font-size: .8rem; font-weight: 800;
-    display: inline-flex; align-items: center; gap: 6px;
+  .ml-explain {
+    background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 10px;
+    padding: 8px 12px; margin-bottom: 12px; font-size: .78rem; color: #4c1d95;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   }
-  .risk-low { background: var(--green-bg); color: var(--green); border: 1px solid #bbf7d0; }
-  .risk-mid { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
-  .risk-high { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
+  .factor-chip { background: #fff; border: 1px solid #d8b4fe; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: .72rem; }
 
-  /* Progress bar */
   .progress-wrap { margin-bottom: 12px; }
   .progress-meta { display: flex; justify-content: space-between; font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
   .progress-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal), #22c55e); border-radius: 999px; transition: width .25s ease; }
 
-  /* Escalation Alert */
   .escalation {
     background: var(--amber-bg); border: 1px solid #fde68a; color: #92400e;
-    border-radius: 10px; padding: 9px 12px; font-size: .8rem; font-weight: 600;
-    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    border-radius: 10px; padding: 8px 12px; font-size: .8rem; font-weight: 600; margin-bottom: 12px;
   }
   .escalation.critical { background: var(--red-bg); border-color: #fecaca; color: #991b1b; }
 
-  /* 10-step checklist grid */
-  .tasks-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px;
-  }
+  .tasks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
   .task-item {
-    display: flex; align-items: center; gap: 9px;
-    padding: 8px 11px; border: 1px solid var(--border); border-radius: 9px;
-    background: var(--surface-soft); cursor: pointer; font-size: .83rem; font-weight: 500;
-    transition: .12s; user-select: none;
+    display: flex; align-items: center; gap: 9px; padding: 8px 11px;
+    border: 1px solid var(--border); border-radius: 9px; background: var(--surface-soft);
+    cursor: pointer; font-size: .82rem; font-weight: 500; user-select: none;
   }
   .task-item:hover { border-color: var(--teal); background: var(--teal-bg); }
   .task-item.done { background: var(--green-bg); border-color: #bbf7d0; color: #166534; }
   .task-item.done .task-text { text-decoration: line-through; opacity: .82; }
-  .task-item.highlight { box-shadow: inset 0 0 0 1.5px var(--teal); }
   .check-box {
     width: 18px; height: 18px; border-radius: 5px; border: 2px solid #94a3b8;
     display: grid; place-items: center; font-size: .72rem; flex-shrink: 0; background: #fff;
   }
   .task-item.done .check-box { background: var(--green); border-color: var(--green); color: #fff; }
 
-  /* Card Footer & Check-ins */
   .p-foot {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    border-top: 1px solid var(--border); padding-top: 12px;
   }
-  .checkins-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: .77rem; color: var(--muted); }
-  .triage-chip {
-    padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: .72rem;
-  }
+  .triage-chip { padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: .72rem; }
   .triage-OK { background: var(--green-bg); color: var(--green); border: 1px solid #bbf7d0; }
   .triage-WATCH { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
   .triage-RECALL_SURGEON { background: var(--red); color: #fff; }
 
-  /* Modal */
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15,23,42,.55);
-    display: none; align-items: center; justify-content: center; z-index: 80; padding: 16px;
+  /* Tables (Coordinator & Admin pages) */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  th { text-align: left; padding: 10px 12px; background: var(--navy); color: #fff; font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; }
+  body.rtl th, body.rtl td { text-align: right; }
+  td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:hover td { background: var(--surface-soft); }
+
+  /* Patient Portal Hero */
+  .patient-hero {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #0284c7 100%);
+    color: #fff; border-radius: var(--radius); padding: 22px 24px; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   }
+  .patient-hero h2 { margin: 0 0 4px; font-size: 1.35rem; }
+  .patient-hero p { margin: 0; opacity: .9; font-size: .88rem; }
+
+  /* Modal & Toast */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; z-index: 80; padding: 16px; }
   .modal-backdrop.open { display: flex; }
-  .modal {
-    background: #fff; border-radius: 16px; width: 100%; max-width: 440px;
-    padding: 22px; box-shadow: 0 20px 50px rgba(15,23,42,.3);
-  }
+  .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 440px; padding: 22px; box-shadow: 0 20px 50px rgba(15,23,42,.3); }
   .modal h3 { margin: 0 0 4px; font-size: 1.1rem; }
   .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
   .range-val { float: right; font-weight: 800; color: var(--teal-dark); }
   body.rtl .range-val { float: left; }
 
-  /* Toast */
   .toast {
     position: fixed; bottom: 22px; right: 22px; z-index: 90;
     background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 11px;
-    font-size: .85rem; font-weight: 600; box-shadow: 0 10px 30px rgba(15,23,42,.28);
-    display: none; max-width: 360px;
+    font-size: .84rem; font-weight: 600; box-shadow: 0 10px 30px rgba(15,23,42,.28); display: none; max-width: 380px;
   }
   .toast.show { display: block; }
   .toast.danger { background: var(--red); }
   .toast.success { background: var(--teal-dark); }
 
-  /* Footer */
-  footer {
-    border-top: 1px solid var(--border); background: var(--surface);
-    padding: 18px 22px; margin-top: 30px;
-  }
-  .footer-inner {
-    max-width: 1260px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap; font-size: .82rem; color: var(--muted);
-  }
-  .version-pill {
-    background: var(--navy); color: #fff; padding: 5px 12px; border-radius: 8px;
-    font-family: Consolas, monospace; font-size: .8rem; font-weight: 700;
-  }
+  footer { border-top: 1px solid var(--border); background: var(--surface); padding: 16px 22px; margin-top: 32px; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); }
+  .version-pill { background: var(--navy); color: #fff; padding: 5px 12px; border-radius: 8px; font-family: Consolas, monospace; font-size: .8rem; font-weight: 700; }
 
-  /* Responsive */
   @media (max-width: 980px) {
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     .journey-steps { grid-template-columns: repeat(3, 1fr); }
-    .workspace { grid-template-columns: 1fr; }
+    .workspace, .workspace-2col { grid-template-columns: 1fr; }
     .sidebar-stack { position: static; }
   }
   @media (max-width: 600px) {
@@ -358,139 +322,49 @@
       </div>
     </div>
     <div class="header-actions">
-      <span class="status-pill"><span class="dot"></span><span id="t-live">Live Cluster</span></span>
+      <span class="status-pill"><span class="dot"></span><span>MedSync-LogReg-v1.0</span></span>
       <a class="btn-ghost" href="/health" target="_blank">/health</a>
       <a class="btn-ghost" href="/metrics" target="_blank">/metrics</a>
-      <button class="btn-ghost" onclick="simulateError()" id="t-sim">Test 5xx Alert</button>
+      <a class="btn-ghost" href="/api/model-info" target="_blank">/api/model-info</a>
+      <button class="btn-ghost" onclick="simulateError()">Test 5xx Alert</button>
       <button class="btn-lang" onclick="toggleLang()" id="langBtn">اردو</button>
     </div>
   </div>
 </header>
 
-<div class="container">
-  <!-- Role Switcher (Slide 7 Stakeholders) -->
-  <div class="role-bar">
-    <div class="role-tabs" id="roleTabs">
-      <button class="role-tab active" data-role="surgeon" onclick="setRole('surgeon')">Surgeon</button>
-      <button class="role-tab" data-role="anaesthetist" onclick="setRole('anaesthetist')">Anaesthetist</button>
-      <button class="role-tab" data-role="coordinator" onclick="setRole('coordinator')">Pre-op Coordinator</button>
-      <button class="role-tab" data-role="patient" onclick="setRole('patient')">Patient Portal</button>
+<!-- 5 Distinct Role Navigation Bar (Slide 7) -->
+<div class="nav-shell">
+  <div class="nav-inner">
+    <div class="role-tabs">
+      <button class="role-tab active" data-role="surgeon" onclick="setRole('surgeon')">🩺 Surgeon</button>
+      <button class="role-tab" data-role="anaesthetist" onclick="setRole('anaesthetist')">💉 Anaesthetist <span class="role-badge" id="badgeAnaes">0</span></button>
+      <button class="role-tab" data-role="coordinator" onclick="setRole('coordinator')">📋 Pre-op Coordinator</button>
+      <button class="role-tab" data-role="patient" onclick="setRole('patient')">👤 Patient Portal</button>
+      <button class="role-tab" data-role="admin" onclick="setRole('admin')">⚙️ Admin &amp; AI Model</button>
     </div>
     <div class="role-persona" id="roleDesc"></div>
   </div>
-
-  <!-- Live KPI Summary -->
-  <div class="kpi-grid">
-    <div class="kpi-card navy">
-      <div class="kpi-label" id="t-kpi-cases">Active Surgical Cases</div>
-      <div class="kpi-value" id="kpiCases">0</div>
-      <div class="kpi-sub" id="t-kpi-cases-sub">Tracked from listing to home recovery</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label" id="t-kpi-ready">Avg Pre-Op Readiness</div>
-      <div class="kpi-value" id="kpiReady">0%</div>
-      <div class="kpi-sub" id="t-kpi-ready-sub">10-step digital checklist completion</div>
-    </div>
-    <div class="kpi-card warn">
-      <div class="kpi-label" id="t-kpi-risk">High Cancellation Risk</div>
-      <div class="kpi-value" id="kpiHighRisk">0</div>
-      <div class="kpi-sub" id="t-kpi-risk-sub">AI score >= 70 (escalation active)</div>
-    </div>
-    <div class="kpi-card danger">
-      <div class="kpi-label" id="t-kpi-recalls">Surgeon Recalls</div>
-      <div class="kpi-value" id="kpiRecalls">0</div>
-      <div class="kpi-sub" id="t-kpi-recalls-sub">Triggered via post-discharge triage</div>
-    </div>
-  </div>
-
-  <!-- Six-Stage Journey Strip -->
-  <div class="journey">
-    <div class="journey-title" id="t-journey">Six-Stage Perioperative Patient Journey</div>
-    <div class="journey-steps">
-      <div class="j-step"><b>01</b><span id="t-j1">Listing</span></div>
-      <div class="j-step"><b>02</b><span id="t-j2">Preparation</span></div>
-      <div class="j-step"><b>03</b><span id="t-j3">Assessment</span></div>
-      <div class="j-step"><b>04</b><span id="t-j4">Surgery (OT)</span></div>
-      <div class="j-step"><b>05</b><span id="t-j5">Home Recovery</span></div>
-      <div class="j-step"><b>06</b><span id="t-j6">AI Triage</span></div>
-    </div>
-  </div>
-
-  <div class="workspace">
-    <!-- Left Sidebar -->
-    <div class="sidebar-stack">
-      <div class="card">
-        <h2 id="t-add-title">List New Surgical Patient</h2>
-        <p class="card-sub" id="t-add-sub">Auto-generates a 10-step readiness plan & AI cancellation risk score.</p>
-        <form onsubmit="addPatient(event)">
-          <div class="field">
-            <label for="name" id="t-lbl-name">Patient Full Name</label>
-            <input id="name" required placeholder="e.g. Ayesha Tariq">
-          </div>
-          <div class="field">
-            <label for="procedure" id="t-lbl-proc">Surgical Procedure</label>
-            <select id="procedure">
-              <option value="general">General Surgery (10-Step Plan)</option>
-              <option value="laparoscopic">Laparoscopic Cholecystectomy</option>
-              <option value="orthopedic">Orthopedic Joint Replacement</option>
-              <option value="cardiac">Cardiothoracic Procedure</option>
-            </select>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="age" id="t-lbl-age">Age (Years)</label>
-              <input id="age" type="number" min="1" max="120" required placeholder="54">
-            </div>
-            <div class="field">
-              <label for="com" id="t-lbl-com">Comorbidities</label>
-              <input id="com" type="number" min="0" max="10" value="0">
-            </div>
-          </div>
-          <button type="submit" class="btn-primary" id="t-btn-create">+ Create 10-Step Plan</button>
-        </form>
-      </div>
-
-      <div class="card">
-        <h2 id="t-legend-title">AI Risk & Escalation Engine</h2>
-        <p class="card-sub" id="t-legend-sub">Prevents morning-of OT cancellations via 72h / 24h / 12h alerts.</p>
-        <div class="legend-item"><span class="swatch" style="background:#16a34a"></span><span><b>0–34 Low Risk:</b> Cleared / On track for OT</span></div>
-        <div class="legend-item"><span class="swatch" style="background:#d97706"></span><span><b>35–69 Watch:</b> 72h–24h coordinator follow-up</span></div>
-        <div class="legend-item"><span class="swatch" style="background:#dc2626"></span><span><b>70–100 High Risk:</b> Immediate escalation required</span></div>
-      </div>
-    </div>
-
-    <!-- Right Patient Pipeline -->
-    <div>
-      <div class="toolbar">
-        <input class="search-input" id="searchBox" placeholder="Search patient by name or procedure..." oninput="render()">
-        <div class="filter-pills">
-          <button class="pill active" data-filter="all" onclick="setFilter('all')" id="t-f-all">All</button>
-          <button class="pill" data-filter="high" onclick="setFilter('high')" id="t-f-high">High Risk</button>
-          <button class="pill" data-filter="ready" onclick="setFilter('ready')" id="t-f-ready">OT Ready</button>
-          <button class="pill" data-filter="recall" onclick="setFilter('recall')" id="t-f-recall">Recalls</button>
-        </div>
-      </div>
-      <div class="patient-list" id="list"></div>
-    </div>
-  </div>
 </div>
 
-<!-- Home Check-In Modal -->
+<!-- Dynamic Role Page View -->
+<div class="container" id="pageRoot"></div>
+
+<!-- Home Check-In Modal (used from Surgeon view) -->
 <div class="modal-backdrop" id="checkinModal">
   <div class="modal">
     <h3 id="modalTitle">Daily Post-Discharge Home Check-In</h3>
     <p class="card-sub" id="modalPatient"></p>
     <div class="field">
-      <label><span id="t-pain-lbl">Pain Level (0–10)</span> <span class="range-val" id="painVal">3 / 10</span></label>
+      <label><span>Pain Level (0–10)</span> <span class="range-val" id="painVal">3 / 10</span></label>
       <input type="range" id="painInput" min="0" max="10" step="1" value="3" oninput="document.getElementById('painVal').textContent=this.value+' / 10'">
     </div>
     <div class="field">
-      <label for="tempInput" id="t-temp-lbl">Body Temperature (°C)</label>
+      <label for="tempInput">Body Temperature (°C)</label>
       <input type="number" id="tempInput" step="0.1" min="34" max="43" value="37.0">
     </div>
     <div class="modal-actions">
-      <button class="btn-secondary" style="flex:1" onclick="closeModal()" id="t-cancel">Cancel</button>
-      <button class="btn-primary" style="flex:2" onclick="submitCheckin()" id="t-submit-ci">Run AI Home Triage</button>
+      <button class="btn-secondary" style="flex:1" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" style="flex:2" onclick="submitCheckin()">Run AI Home Triage</button>
     </div>
   </div>
 </div>
@@ -506,256 +380,537 @@
 
 <script>
 let patients = [];
+let auditLogs = [];
+let modelInfo = null;
 let currentRole = 'surgeon';
 let currentFilter = 'all';
+let searchQuery = '';
+let selectedPatientId = 1;
+let selectedTemplate = 'general';
 let lang = 'en';
 let activeCheckinId = null;
 
 const URDU_TASKS = {
   'Registration verified': 'رجسٹریشن کی تصدیق مکمل',
   'Surgeon consent signed': 'سرجن کا اجازت نامہ دستخط شدہ',
+  'Laparoscopic consent signed': 'لیپروسکوپک آپریشن کا اجازت نامہ',
+  'Orthopedic implant consent signed': 'آرتھوپیڈک امپلانٹ اجازت نامہ',
+  'High-risk surgical consent signed': 'ہائی رسک سرجری اجازت نامہ',
   'Blood group & crossmatch': 'بلڈ گروپ اور کراس میچ',
+  'Blood group & crossmatch (4 units)': 'بلڈ گروپ اور 4 یونٹ کراس میچ',
   'Blood donor arranged': 'خون کے عطیہ دہندہ کا انتظام',
   'Lab reports uploaded': 'لیب رپورٹس اپ لوڈ ہو گئیں',
+  'CBC & LFT lab reports uploaded': 'سی بی سی اور ایل ایف ٹی رپورٹس',
+  'Pre-op labs & HbA1c uploaded': 'پری آپ لیب اور شوگر رپورٹس',
+  'Coagulation & cardiac labs uploaded': 'دل اور خون کے لیب ٹیسٹ',
   'ECG / chest X-ray': 'ای سی جی اور سینے کا ایکسرے',
+  'Abdominal ultrasound / ECG': 'الٹراساؤنڈ اور ای سی جی',
+  'Joint X-ray & ECG verified': 'جوڑ کا ایکسرے اور ای سی جی',
+  'Echo, ECG & chest X-ray': 'ایکو، ای سی جی اور سینے کا ایکسرے',
   'Anaesthetist assessment': 'اینستھیٹسٹ کا معائنہ',
   'Fasting instructions confirmed': 'خالی پیٹ رہنے کی ہدایات کی تصدیق',
   'Medication review': 'ادویات کا جائزہ',
+  'Anticoagulant medication review': 'خون پتلا کرنے والی ادویات کا جائزہ',
+  'Antibiotic prophylaxis review': 'اینٹی بائیوٹک ادویات کا جائزہ',
+  'Beta-blocker / medication review': 'دل کی ادویات کا جائزہ',
   'OT list confirmed': 'آپریشن تھیٹر لسٹ کی تصدیق'
 };
 
 const ROLE_INFO = {
-  surgeon: { en: 'Persona: <strong>Dr. Usama (Surgeon)</strong> — Lists surgical patients, monitors AI cancellation risks & handles recall alerts.', ur: 'کردار: <strong>ڈاکٹر اسامہ (سرجن)</strong> — مریضوں کی فہرست، خطرے کی پیش گوئی اور ایمرجنسی ریکال۔' },
-  anaesthetist: { en: 'Persona: <strong>Dr. Maham (Anaesthetist)</strong> — Reviews lab reports, ECG/X-ray, fitness & pre-op clearance.', ur: 'کردار: <strong>ڈاکٹر ماہم (اینستھیٹسٹ)</strong> — لیب رپورٹس، فٹنس اور آپریشن سے قبل کلیئرنس۔' },
-  coordinator: { en: 'Persona: <strong>Zeeshan (Pre-op Coordinator)</strong> — Tracks 10-step readiness, verifies reports & confirms OT list.', ur: 'کردار: <strong>ذیشان (پری آپ کوآرڈینیٹر)</strong> — 10 نکاتی تیاری، رپورٹس اور او ٹی لسٹ کی تصدیق۔' },
-  patient: { en: 'Persona: <strong>Qamar (Bilingual Patient Portal)</strong> — Easy checklist tracking & daily post-discharge home check-ins.', ur: 'کردار: <strong>قمر (مریض پورٹل)</strong> — اردو/انگلش چیک لسٹ اور گھر سے روزانہ چیک ان۔' }
+  surgeon: { en: '<strong>Dr. Usama (Surgeon)</strong> — Lists cases, reviews Logistic Regression AI risks & handles surgeon recalls.', ur: '<strong>ڈاکٹر اسامہ (سرجن)</strong> — مریضوں کی لسٹنگ، اے آئی رسک اور ایمرجنسی ریکال۔' },
+  anaesthetist: { en: '<strong>Dr. Maham (Anaesthetist)</strong> — Reviews fitness, labs, ASA class & clears or defers cases.', ur: '<strong>ڈاکٹر ماہم (اینستھیٹسٹ)</strong> — فٹنس معائنہ، لیب رپورٹس اور آپریشن کلیئرنس۔' },
+  coordinator: { en: '<strong>Zeeshan (Pre-op Coordinator)</strong> — Monitors 72h/24h/12h escalations & confirms OT schedule.', ur: '<strong>ذیشان (پری آپ کوآرڈینیٹر)</strong> — 72/24/12 گھنٹے الرٹس اور آپریشن تھیٹر لسٹ۔' },
+  patient: { en: '<strong>Qamar (Bilingual Patient Portal)</strong> — Patient checklist, attendance confirmation & daily home check-ins.', ur: '<strong>قمر (مریض پورٹل)</strong> — اردو/انگلش چیک لسٹ، حاضری کی تصدیق اور گھریلو چیک ان۔' },
+  admin: { en: '<strong>Anbia (Hospital Admin)</strong> — Inspects AI model weights, procedure templates & compliance audit logs.', ur: '<strong>انبیہ (ہسپتال ایڈمن)</strong> — اے آئی ماڈل، ٹیمپلیٹس اور آڈٹ لاگز۔' }
 };
 
-const I18N = {
-  en: {
-    subtitle: 'AI-Driven Perioperative Care Continuity System',
-    live: 'Live Cluster',
-    sim: 'Test 5xx Alert',
-    kpiCases: 'Active Surgical Cases',
-    kpiCasesSub: 'Tracked from listing to home recovery',
-    kpiReady: 'Avg Pre-Op Readiness',
-    kpiReadySub: '10-step digital checklist completion',
-    kpiRisk: 'High Cancellation Risk',
-    kpiRiskSub: 'AI score >= 70 (escalation active)',
-    kpiRecalls: 'Surgeon Recalls',
-    kpiRecallsSub: 'Triggered via post-discharge triage',
-    journey: 'Six-Stage Perioperative Patient Journey',
-    j: ['Listing', 'Preparation', 'Assessment', 'Surgery (OT)', 'Home Recovery', 'AI Triage'],
-    addTitle: 'List New Surgical Patient',
-    addSub: 'Auto-generates a 10-step readiness plan & AI cancellation risk score.',
-    lblName: 'Patient Full Name', lblProc: 'Surgical Procedure', lblAge: 'Age (Years)', lblCom: 'Comorbidities',
-    btnCreate: '+ Create 10-Step Plan',
-    legendTitle: 'AI Risk & Escalation Engine',
-    legendSub: 'Prevents morning-of OT cancellations via 72h / 24h / 12h alerts.',
-    fAll: 'All', fHigh: 'High Risk', fReady: 'OT Ready', fRecall: 'Recalls',
-    checkinBtn: 'Daily Home Check-In',
-    cancel: 'Cancel', submitCi: 'Run AI Home Triage',
-    painLbl: 'Pain Level (0–10)', tempLbl: 'Body Temperature (°C)'
-  },
-  ur: {
-    subtitle: 'آپریشن سے پہلے اور بعد کی نگہداشت کا اے آئی نظام',
-    live: 'لائیو سسٹم',
-    sim: '5xx الرٹ ٹیسٹ',
-    kpiCases: 'فعال سرجیکل کیسز',
-    kpiCasesSub: 'لسٹنگ سے گھر میں صحت یابی تک',
-    kpiReady: 'اوسط پری آپ تیاری',
-    kpiReadySub: '10 نکاتی ڈیجیٹل چیک لسٹ',
-    kpiRisk: 'منسوخی کا زیادہ خطرہ',
-    kpiRiskSub: 'اسکور 70 یا زیادہ (فوری توجہ)',
-    kpiRecalls: 'سرجن ریکال الرٹس',
-    kpiRecallsSub: 'گھریلو چیک ان کے ذریعے',
-    journey: 'مریض کے علاج کے چھ مراحل',
-    j: ['لسٹنگ', 'تیاری', 'معائنہ', 'آپریشن', 'گھریلو بحالی', 'اے آئی ٹرائیج'],
-    addTitle: 'نیا سرجیکل مریض شامل کریں',
-    addSub: 'خودکار 10 نکاتی چیک لسٹ اور اے آئی رسک اسکور بناتا ہے۔',
-    lblName: 'مریض کا پورا نام', lblProc: 'آپریشن کی قسم', lblAge: 'عمر (سال)', lblCom: 'اضافی بیماریاں',
-    btnCreate: '+ 10 نکاتی پلان بنائیں',
-    legendTitle: 'اے آئی رسک اور الرٹ نظام',
-    legendSub: '72، 24 اور 12 گھنٹے پہلے الرٹ دے کر منسوخی روکتا ہے۔',
-    fAll: 'تمام', fHigh: 'زیادہ خطرہ', fReady: 'آپریشن تیار', fRecall: 'ریکال',
-    checkinBtn: 'روزانہ گھریلو چیک ان',
-    cancel: 'منسوخ', submitCi: 'اے آئی ٹرائیج چلائیں',
-    painLbl: 'درد کی شدت (0–10)', tempLbl: 'جسم کا درجہ حرارت (°C)'
-  }
-};
-
-function esc(s) {
-  return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function tTask(title) { return (lang === 'ur' && URDU_TASKS[title]) ? URDU_TASKS[title] : title; }
 
 function showToast(msg, type = 'success') {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.className = 'toast show ' + type;
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { el.className = 'toast'; }, 3500);
+  window._toastTimer = setTimeout(() => { el.className = 'toast'; }, 3600);
 }
 
 function getStage(p) {
   const done = p.tasks.filter(t => t.done).length;
-  const hasRecall = p.checkins.some(c => c.result === 'RECALL_SURGEON');
-  if (hasRecall) return lang === 'ur' ? '06 · فوری سرجن ریکال' : '06 · Triage Recall';
+  if (p.checkins.some(c => c.result === 'RECALL_SURGEON')) return lang === 'ur' ? '06 · فوری سرجن ریکال' : '06 · Triage Recall';
   if (p.checkins.length > 0) return lang === 'ur' ? '05 · گھریلو بحالی' : '05 · Home Recovery';
-  if (done === 10) return lang === 'ur' ? '04 · آپریشن تیار' : '04 · OT Confirmed';
-  if (done >= 7) return lang === 'ur' ? '03 · اینستھیٹسٹ معائنہ' : '03 · Assessment';
+  if (p.otConfirmed || done === 10) return lang === 'ur' ? '04 · آپریشن تیار' : '04 · OT Confirmed';
+  if (p.assessment.status === 'CLEARED' || done >= 7) return lang === 'ur' ? '03 · اینستھیٹسٹ کلیئر' : '03 · Assessment';
   if (done >= 2) return lang === 'ur' ? '02 · پری آپ تیاری' : '02 · Preparation';
   return lang === 'ur' ? '01 · لسٹنگ' : '01 · Listing';
-}
-
-function isRoleHighlight(taskId) {
-  if (currentRole === 'anaesthetist') return [5, 6, 7, 8, 9].includes(taskId);
-  if (currentRole === 'coordinator') return [1, 3, 4, 10].includes(taskId);
-  return false;
 }
 
 function setRole(role) {
   currentRole = role;
   document.querySelectorAll('.role-tab').forEach(b => b.classList.toggle('active', b.dataset.role === role));
   document.getElementById('roleDesc').innerHTML = ROLE_INFO[role][lang];
-  render();
-}
-
-function setFilter(f) {
-  currentFilter = f;
-  document.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
-  render();
+  renderPage();
 }
 
 function toggleLang() {
   lang = lang === 'en' ? 'ur' : 'en';
   document.body.classList.toggle('rtl', lang === 'ur');
   document.getElementById('langBtn').textContent = lang === 'en' ? 'اردو' : 'English';
-  const t = I18N[lang];
-  const map = {
-    't-subtitle': t.subtitle, 't-live': t.live, 't-sim': t.sim,
-    't-kpi-cases': t.kpiCases, 't-kpi-cases-sub': t.kpiCasesSub,
-    't-kpi-ready': t.kpiReady, 't-kpi-ready-sub': t.kpiReadySub,
-    't-kpi-risk': t.kpiRisk, 't-kpi-risk-sub': t.kpiRiskSub,
-    't-kpi-recalls': t.kpiRecalls, 't-kpi-recalls-sub': t.kpiRecallsSub,
-    't-journey': t.journey, 't-add-title': t.addTitle, 't-add-sub': t.addSub,
-    't-lbl-name': t.lblName, 't-lbl-proc': t.lblProc, 't-lbl-age': t.lblAge, 't-lbl-com': t.lblCom,
-    't-btn-create': t.btnCreate, 't-legend-title': t.legendTitle, 't-legend-sub': t.legendSub,
-    't-f-all': t.fAll, 't-f-high': t.fHigh, 't-f-ready': t.fReady, 't-f-recall': t.fRecall,
-    't-cancel': t.cancel, 't-submit-ci': t.submitCi, 't-pain-lbl': t.painLbl, 't-temp-lbl': t.tempLbl
-  };
-  Object.entries(map).forEach(([id, val]) => { const el = document.getElementById(id); if (el) el.textContent = val; });
-  t.j.forEach((lbl, idx) => { const el = document.getElementById('t-j' + (idx + 1)); if (el) el.textContent = lbl; });
+  document.getElementById('t-subtitle').textContent = lang === 'ur'
+    ? 'آپریشن سے پہلے اور بعد کی نگہداشت کا اے آئی نظام'
+    : 'AI-Driven Perioperative Care Continuity System';
   document.getElementById('roleDesc').innerHTML = ROLE_INFO[currentRole][lang];
-  render();
+  renderPage();
 }
 
-function updateKPIs() {
-  document.getElementById('kpiCases').textContent = patients.length;
+// ============================================================
+// PAGE 1: SURGEON DASHBOARD (Dr. Usama)
+// ============================================================
+function renderSurgeonPage() {
   const totalTasks = patients.reduce((a, p) => a + p.tasks.length, 0);
   const doneTasks = patients.reduce((a, p) => a + p.tasks.filter(t => t.done).length, 0);
-  document.getElementById('kpiReady').textContent = totalTasks ? Math.round((doneTasks / totalTasks) * 100) + '%' : '0%';
-  document.getElementById('kpiHighRisk').textContent = patients.filter(p => p.risk >= 70).length;
-  document.getElementById('kpiRecalls').textContent = patients.reduce((a, p) => a + p.checkins.filter(c => c.result === 'RECALL_SURGEON').length, 0);
-}
+  const avgReady = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+  const highRiskCount = patients.filter(p => p.mlPrediction.tier === 'HIGH').length;
+  const recalls = patients.filter(p => p.checkins.some(c => c.result === 'RECALL_SURGEON'));
 
-function render() {
-  updateKPIs();
-  const q = (document.getElementById('searchBox').value || '').toLowerCase();
   const filtered = patients.filter(p => {
-    const matchQ = p.name.toLowerCase().includes(q) || (p.procedure || '').toLowerCase().includes(q);
+    const q = searchQuery.toLowerCase();
+    const matchQ = p.name.toLowerCase().includes(q) || p.procedure.toLowerCase().includes(q);
     if (!matchQ) return false;
-    if (currentFilter === 'high') return p.risk >= 70;
-    if (currentFilter === 'ready') return p.tasks.every(t => t.done);
+    if (currentFilter === 'high') return p.mlPrediction.tier === 'HIGH';
+    if (currentFilter === 'ready') return p.otConfirmed || p.tasks.every(t => t.done);
     if (currentFilter === 'recall') return p.checkins.some(c => c.result === 'RECALL_SURGEON');
     return true;
   });
 
-  const listEl = document.getElementById('list');
-  if (!filtered.length) {
-    listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted)">No patients match the current filter.</div>`;
-    return;
-  }
+  const recallBox = recalls.length
+    ? `<div class="card" style="border-left:4px solid var(--red);background:var(--red-bg)">
+         <h2 style="color:var(--red)">🚨 Active Surgeon Recalls (${recalls.length})</h2>
+         <p class="card-sub">Immediate post-discharge follow-up required.</p>
+         ${recalls.map(r => {
+           const last = r.checkins.filter(c => c.result === 'RECALL_SURGEON').slice(-1)[0];
+           return `<div style="background:#fff;padding:10px;border-radius:9px;margin-bottom:8px;border:1px solid #fecaca;font-size:.82rem">
+             <strong>${esc(r.name)}</strong> (${esc(r.procedure)})<br>
+             Pain: <b>${last.painLevel}/10</b> · Temp: <b>${last.temperature}°C</b>
+           </div>`;
+         }).join('')}
+       </div>`
+    : `<div class="card" style="background:var(--green-bg);border-color:#bbf7d0">
+         <h2 style="color:var(--green)">✓ No Active Surgeon Recalls</h2>
+         <p class="card-sub" style="margin:0">All post-discharge home check-ins are currently stable.</p>
+       </div>`;
 
-  listEl.innerHTML = filtered.map(p => {
-    const doneCount = p.tasks.filter(t => t.done).length;
-    const pct = Math.round((doneCount / p.tasks.length) * 100);
-    const tier = p.risk < 35 ? 'low' : p.risk < 70 ? 'mid' : 'high';
-    const initials = p.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-    const hasRecall = p.checkins.some(c => c.result === 'RECALL_SURGEON');
+  return `
+    <div class="kpi-grid">
+      <div class="kpi-card navy"><div class="kpi-label">Active Surgical Cases</div><div class="kpi-value">${patients.length}</div><div class="kpi-sub">Surgeon pipeline (listing to triage)</div></div>
+      <div class="kpi-card"><div class="kpi-label">Avg Pre-Op Readiness</div><div class="kpi-value">${avgReady}%</div><div class="kpi-sub">10-step digital checklist completion</div></div>
+      <div class="kpi-card warn"><div class="kpi-label">AI High-Risk Flagged</div><div class="kpi-value">${highRiskCount}</div><div class="kpi-sub">Logistic Regression P(cancel) >= 70%</div></div>
+      <div class="kpi-card danger"><div class="kpi-label">Surgeon Recalls</div><div class="kpi-value">${recalls.length}</div><div class="kpi-sub">Triggered via post-discharge triage</div></div>
+    </div>
 
-    let alertBanner = '';
-    if (hasRecall) {
-      alertBanner = `<div class="escalation critical">🚨 ${lang === 'ur' ? 'فوری سرجن ریکال: گھریلو چیک ان میں خطرناک علامات پائی گئیں!' : 'SURGEON RECALL ACTIVE: High-severity post-discharge symptom reported!'}</div>`;
-    } else if (p.risk >= 70) {
-      alertBanner = `<div class="escalation">⚠️ ${lang === 'ur' ? '24 گھنٹے الرٹ: نامکمل تیاری کی وجہ سے آپریشن منسوخی کا زیادہ خطرہ۔' : '24h Escalation Alert: Incomplete readiness tasks place OT slot at cancellation risk.'}</div>`;
-    }
+    <div class="journey">
+      <div class="journey-title">Six-Stage Perioperative Patient Journey</div>
+      <div class="journey-steps">
+        <div class="j-step"><b>01</b><span>Listing</span></div>
+        <div class="j-step"><b>02</b><span>Preparation</span></div>
+        <div class="j-step"><b>03</b><span>Assessment</span></div>
+        <div class="j-step"><b>04</b><span>Surgery (OT)</span></div>
+        <div class="j-step"><b>05</b><span>Home Recovery</span></div>
+        <div class="j-step"><b>06</b><span>AI Triage</span></div>
+      </div>
+    </div>
 
-    const checkinsHtml = p.checkins.length
-      ? p.checkins.slice(-3).map(c => `<span class="triage-chip triage-${c.result}">${c.result} (P:${c.painLevel}, ${c.temperature}°C)</span>`).join('')
-      : `<span>${lang === 'ur' ? 'ابھی کوئی گھریلو چیک ان نہیں' : 'No post-discharge check-ins yet'}</span>`;
-
-    return `
-      <div class="p-card ${tier}-border">
-        <div class="p-head">
-          <div class="p-ident">
-            <div class="avatar">${esc(initials)}</div>
-            <div>
-              <h3 class="p-name">${esc(p.name)}</h3>
-              <div class="p-meta">
-                <span class="tag">${p.age} yrs</span>
-                <span class="tag">${esc(p.procedure || 'general')}</span>
-                <span class="tag">${p.comorbidities} comorbidities</span>
-                <span class="tag stage">${getStage(p)}</span>
-              </div>
+    <div class="workspace">
+      <div class="sidebar-stack">
+        <div class="card">
+          <h2>List New Surgical Patient</h2>
+          <p class="card-sub">Generates a procedure-specific 10-step plan &amp; ML cancellation forecast.</p>
+          <form onsubmit="addPatient(event)">
+            <div class="field"><label for="name">Patient Full Name</label><input id="name" required placeholder="e.g. Ayesha Tariq"></div>
+            <div class="field"><label for="procedure">Surgical Procedure</label>
+              <select id="procedure">
+                <option value="general">General Surgery</option>
+                <option value="laparoscopic">Laparoscopic Cholecystectomy</option>
+                <option value="orthopedic">Orthopedic Joint Replacement</option>
+                <option value="cardiac">Cardiothoracic Procedure</option>
+              </select>
             </div>
-          </div>
-          <span class="risk-badge risk-${tier}">AI Risk: ${p.risk}/100</span>
+            <div class="field-row">
+              <div class="field"><label for="age">Age (Years)</label><input id="age" type="number" min="1" max="120" required placeholder="54"></div>
+              <div class="field"><label for="com">Comorbidities</label><input id="com" type="number" min="0" max="10" value="0"></div>
+            </div>
+            <button type="submit" class="btn-primary btn-full">+ Create 10-Step Plan</button>
+          </form>
         </div>
+        ${recallBox}
+      </div>
 
-        <div class="progress-wrap">
-          <div class="progress-meta">
-            <span>${lang === 'ur' ? 'پری آپ تیاری' : 'Pre-Op Readiness Progress'}</span>
-            <span>${doneCount}/${p.tasks.length} (${pct}%)</span>
+      <div>
+        <div class="toolbar">
+          <input class="search-input" value="${esc(searchQuery)}" placeholder="Search patient by name or procedure..." oninput="searchQuery=this.value;renderPage()">
+          <div class="filter-pills">
+            <button class="pill ${currentFilter==='all'?'active':''}" onclick="currentFilter='all';renderPage()">All</button>
+            <button class="pill ${currentFilter==='high'?'active':''}" onclick="currentFilter='high';renderPage()">High Risk</button>
+            <button class="pill ${currentFilter==='ready'?'active':''}" onclick="currentFilter='ready';renderPage()">OT Ready</button>
+            <button class="pill ${currentFilter==='recall'?'active':''}" onclick="currentFilter='recall';renderPage()">Recalls</button>
           </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         </div>
-
-        ${alertBanner}
-
-        <div class="tasks-grid">
-          ${p.tasks.map(t => {
-            const label = lang === 'ur' && URDU_TASKS[t.title] ? URDU_TASKS[t.title] : t.title;
+        <div class="stack-list">
+          ${filtered.map(p => {
+            const doneCount = p.tasks.filter(t => t.done).length;
+            const pct = Math.round((doneCount / p.tasks.length) * 100);
+            const ml = p.mlPrediction;
+            const initials = p.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+            const factors = ml.topFactors.length
+              ? ml.topFactors.map(f => `<span class="factor-chip">${esc(f.feature)} (+${f.value})</span>`).join('')
+              : `<span class="factor-chip">All key risk factors cleared</span>`;
+            const checkinsHtml = p.checkins.length
+              ? p.checkins.slice(-3).map(c => `<span class="triage-chip triage-${c.result}">${c.result} (P:${c.painLevel}, ${c.temperature}°C)</span>`).join(' ')
+              : `<span style="font-size:.78rem;color:var(--muted)">No home check-ins yet</span>`;
             return `
-              <div class="task-item ${t.done ? 'done' : ''} ${isRoleHighlight(t.id) ? 'highlight' : ''}" onclick="toggle(${p.id},${t.id})">
-                <span class="check-box">${t.done ? '✓' : ''}</span>
-                <span class="task-text">${esc(label)}</span>
+              <div class="p-card ${ml.tier}">
+                <div class="p-head">
+                  <div class="p-ident">
+                    <div class="avatar">${esc(initials)}</div>
+                    <div>
+                      <h3 class="p-name">${esc(p.name)}</h3>
+                      <div class="p-meta">
+                        <span class="tag">${p.age} yrs</span>
+                        <span class="tag">${esc(p.procedure)}</span>
+                        <span class="tag">${p.comorbidities} comorbidities</span>
+                        <span class="tag stage">${getStage(p)}</span>
+                        <span class="tag ${p.assessment.status.toLowerCase()}">Anaes: ${p.assessment.status}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="risk-badge risk-${ml.tier}">AI Cancel Prob: ${ml.probabilityPct}% (${ml.escalation})</span>
+                </div>
+                <div class="ml-explain"><strong>🤖 ${esc(ml.model)}:</strong> ${factors}</div>
+                <div class="progress-wrap">
+                  <div class="progress-meta"><span>Pre-Op Readiness</span><span>${doneCount}/10 (${pct}%)</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                </div>
+                <div class="tasks-grid">
+                  ${p.tasks.map(t => `
+                    <div class="task-item ${t.done ? 'done' : ''}" onclick="toggleTask(${p.id},${t.id},'Dr. Usama (Surgeon)')">
+                      <span class="check-box">${t.done ? '✓' : ''}</span>
+                      <span class="task-text">${esc(tTask(t.title))}</span>
+                    </div>`).join('')}
+                </div>
+                <div class="p-foot">
+                  <div>${checkinsHtml}</div>
+                  <button class="btn-secondary" onclick="openCheckin(${p.id},'${esc(p.name).replace(/'/g,"\\'")}')">🩺 Log Home Check-In</button>
+                </div>
               </div>`;
           }).join('')}
         </div>
+      </div>
+    </div>`;
+}
 
-        <div class="p-foot">
-          <div class="checkins-row">${checkinsHtml}</div>
-          <button class="btn-secondary" onclick="openCheckin(${p.id}, '${esc(p.name).replace(/'/g, "\\'")}')">🩺 ${I18N[lang].checkinBtn}</button>
+// ============================================================
+// PAGE 2: ANAESTHETIST WORKSPACE (Dr. Maham)
+// ============================================================
+function renderAnaesthetistPage() {
+  const pending = patients.filter(p => p.assessment.status === 'PENDING').length;
+  const cleared = patients.filter(p => p.assessment.status === 'CLEARED').length;
+  const deferred = patients.filter(p => p.assessment.status === 'DEFERRED').length;
+
+  return `
+    <div class="kpi-grid">
+      <div class="kpi-card warn"><div class="kpi-label">Pending Clearance</div><div class="kpi-value">${pending}</div><div class="kpi-sub">Awaiting Dr. Maham's fitness sign-off</div></div>
+      <div class="kpi-card"><div class="kpi-label">Cleared for OT</div><div class="kpi-value">${cleared}</div><div class="kpi-sub">Anaesthesia fitness approved</div></div>
+      <div class="kpi-card danger"><div class="kpi-label">Deferred Cases</div><div class="kpi-value">${deferred}</div><div class="kpi-sub">Held for medical optimization</div></div>
+      <div class="kpi-card navy"><div class="kpi-label">High-Risk ASA III+</div><div class="kpi-value">${patients.filter(p => p.age >= 65 || p.comorbidities >= 2).length}</div><div class="kpi-sub">Requires detailed cardiac/lab review</div></div>
+    </div>
+
+    <div class="stack-list">
+      ${patients.map(p => {
+        const anaesTasks = p.tasks.filter(t => [5, 6, 7, 8, 9].includes(t.id));
+        const st = p.assessment.status;
+        return `
+          <div class="p-card ${st === 'CLEARED' ? 'LOW' : st === 'DEFERRED' ? 'HIGH' : 'MEDIUM'}">
+            <div class="p-head">
+              <div>
+                <h3 class="p-name">${esc(p.name)} <span class="tag">${p.age} yrs · ${esc(p.procedure)} · ${p.comorbidities} comorbidities</span></h3>
+                <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap">
+                  <span class="tag ${st.toLowerCase()}">Fitness Status: ${st}</span>
+                  <span class="tag stage">${esc(p.assessment.asaClass)}</span>
+                  <span class="tag ai">ML Risk: ${p.mlPrediction.probabilityPct}%</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn-green" onclick="saveAssessment(${p.id},'CLEARED')">✓ Clear for OT</button>
+                <button class="btn-red" onclick="saveAssessment(${p.id},'DEFERRED')">✕ Defer Case</button>
+              </div>
+            </div>
+
+            <div class="workspace-2col" style="margin-top:12px">
+              <div>
+                <div style="font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:8px">ANAESTHESIA-CRITICAL VERIFICATION (Click to toggle)</div>
+                <div class="stack-list" style="gap:7px">
+                  ${anaesTasks.map(t => `
+                    <div class="task-item ${t.done ? 'done' : ''}" onclick="toggleTask(${p.id},${t.id},'Dr. Maham (Anaesthetist)')">
+                      <span class="check-box">${t.done ? '✓' : ''}</span>
+                      <span class="task-text">${esc(tTask(t.title))}</span>
+                    </div>`).join('')}
+                </div>
+              </div>
+              <div style="background:var(--surface-soft);padding:14px;border-radius:11px;border:1px solid var(--border)">
+                <div class="field">
+                  <label>ASA Physical Status Class</label>
+                  <select id="asa-${p.id}">
+                    ${['ASA I','ASA II','ASA III','ASA IV'].map(c => `<option value="${c}" ${p.assessment.asaClass===c?'selected':''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>Pre-Op Anaesthesia Notes</label>
+                  <textarea id="notes-${p.id}" rows="3" placeholder="Airway grade, fasting check, lab clearance notes...">${esc(p.assessment.notes || '')}</textarea>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+// ============================================================
+// PAGE 3: PRE-OP COORDINATOR CONTROL BOARD (Zeeshan)
+// ============================================================
+function renderCoordinatorPage() {
+  const crit12 = patients.filter(p => p.mlPrediction.escalation === '12h CRITICAL').length;
+  const alert24 = patients.filter(p => p.mlPrediction.escalation === '24h ALERT').length;
+  const rem72 = patients.filter(p => p.mlPrediction.escalation === '72h REMINDER').length;
+  const confirmed = patients.filter(p => p.otConfirmed).length;
+
+  return `
+    <div class="kpi-grid">
+      <div class="kpi-card danger"><div class="kpi-label">12h Critical Escalations</div><div class="kpi-value">${crit12}</div><div class="kpi-sub">Immediate phone call + lab chase</div></div>
+      <div class="kpi-card warn"><div class="kpi-label">24h Pre-Op Alerts</div><div class="kpi-value">${alert24}</div><div class="kpi-sub">Missing items before OT lock</div></div>
+      <div class="kpi-card navy"><div class="kpi-label">72h Early Reminders</div><div class="kpi-value">${rem72}</div><div class="kpi-sub">Automated bilingual nudges sent</div></div>
+      <div class="kpi-card"><div class="kpi-label">OT Slots Confirmed</div><div class="kpi-value">${confirmed} / ${patients.length}</div><div class="kpi-sub">Protected revenue: PKR ${confirmed * 250}K</div></div>
+    </div>
+
+    <div class="card">
+      <h2>OT Schedule Readiness &amp; Escalation Control Board</h2>
+      <p class="card-sub">Coordinator Zeeshan verifies readiness reports across all surgical slots and locks the morning OT list.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient &amp; Procedure</th>
+              <th>Readiness</th>
+              <th>ML Cancel Risk</th>
+              <th>Escalation Tier</th>
+              <th>Anaesthetist</th>
+              <th>Patient Attendance</th>
+              <th>OT Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${patients.map(p => {
+              const done = p.tasks.filter(t => t.done).length;
+              const pct = Math.round((done / 10) * 100);
+              const ml = p.mlPrediction;
+              return `
+                <tr>
+                  <td><strong>${esc(p.name)}</strong><br><span class="tag">${esc(p.procedure)} · ${p.age}y</span></td>
+                  <td style="min-width:140px">
+                    <div style="font-weight:700;font-size:.78rem;margin-bottom:4px">${done}/10 (${pct}%)</div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                  </td>
+                  <td><span class="risk-badge risk-${ml.tier}">${ml.probabilityPct}%</span></td>
+                  <td><span class="tag ${ml.tier==='HIGH'?'deferred':ml.tier==='MEDIUM'?'pending':'cleared'}">${ml.escalation}</span></td>
+                  <td><span class="tag ${p.assessment.status.toLowerCase()}">${p.assessment.status}</span></td>
+                  <td><span class="tag ${p.attendanceConfirmed?'cleared':'pending'}">${p.attendanceConfirmed ? 'Confirmed' : 'Awaiting Patient'}</span></td>
+                  <td>
+                    <button class="${p.otConfirmed ? 'btn-secondary' : 'btn-primary'}" onclick="toggleOT(${p.id},${!p.otConfirmed})">
+                      ${p.otConfirmed ? '✓ OT Confirmed' : 'Confirm OT Slot'}
+                    </button>
+                  </td>
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+// ============================================================
+// PAGE 4: PATIENT BILINGUAL PORTAL (Qamar)
+// ============================================================
+function renderPatientPortalPage() {
+  const p = patients.find(x => x.id === selectedPatientId) || patients[0];
+  if (!p) return '<div class="card">No patients available.</div>';
+  selectedPatientId = p.id;
+  const done = p.tasks.filter(t => t.done).length;
+  const pct = Math.round((done / 10) * 100);
+  const lastCheckin = p.checkins.slice(-1)[0];
+
+  return `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <strong style="font-size:.86rem">${lang === 'ur' ? 'مریض منتخب کریں:' : 'Viewing Patient Portal As:'}</strong>
+        <select style="padding:8px 12px;border-radius:9px;border:1px solid #cbd5e1;font-weight:700" onchange="selectedPatientId=Number(this.value);renderPage()">
+          ${patients.map(x => `<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)} (${esc(x.procedure)})</option>`).join('')}
+        </select>
+      </div>
+      <button class="btn-lang" onclick="toggleLang()">${lang === 'en' ? 'اردو میں دیکھیں (Switch to Urdu)' : 'Switch to English'}</button>
+    </div>
+
+    <div class="patient-hero">
+      <div>
+        <h2>${lang === 'ur' ? `خوش آمدید، ${esc(p.name)}` : `Welcome, ${esc(p.name)}`}</h2>
+        <p>${lang === 'ur'
+          ? `آپ کا آپریشن: ${esc(p.procedure)} · تیاری مکمل: ${done}/10 (${pct}%) · موجودہ مرحلہ: ${getStage(p)}`
+          : `Procedure: ${esc(p.procedure)} · Readiness Complete: ${done}/10 (${pct}%) · Stage: ${getStage(p)}`}</p>
+      </div>
+      <button class="btn-secondary" style="background:#fff;color:var(--teal-dark);border:none;padding:11px 18px" onclick="toggleAttendance(${p.id},${!p.attendanceConfirmed})">
+        ${p.attendanceConfirmed
+          ? (lang === 'ur' ? '✓ حاضری کی تصدیق ہو چکی ہے' : '✓ Surgery Attendance Confirmed')
+          : (lang === 'ur' ? 'آپریشن پر حاضری کی تصدیق کریں' : 'Confirm My Surgery Attendance')}
+      </button>
+    </div>
+
+    <div class="workspace-2col">
+      <div class="card">
+        <h2>${lang === 'ur' ? 'آپ کی 10 نکاتی پری آپ تیاری چیک لسٹ' : 'Your 10-Step Pre-Op Preparation Checklist'}</h2>
+        <p class="card-sub">${lang === 'ur' ? 'مکمل ہونے والے ہر مرحلے پر کلک کریں تاکہ ہسپتال ٹیم کو فوراً اطلاع ملے۔' : 'Tap each task as you complete labs, fasting, and consent to update your surgical team live.'}</p>
+        <div class="progress-wrap">
+          <div class="progress-meta"><span>${lang==='ur'?'مجموعی پیش رفت':'Overall Progress'}</span><span>${pct}%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         </div>
-      </div>`;
-  }).join('');
+        <div class="stack-list" style="gap:8px">
+          ${p.tasks.map(t => `
+            <div class="task-item ${t.done ? 'done' : ''}" onclick="toggleTask(${p.id},${t.id},'${esc(p.name).replace(/'/g,"\\'")} (Patient)')">
+              <span class="check-box">${t.done ? '✓' : ''}</span>
+              <span class="task-text"><strong>#${t.id}</strong> ${esc(tTask(t.title))}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>${lang === 'ur' ? 'روزانہ گھریلو صحت یابی چیک ان' : 'Daily Post-Discharge Home Check-In'}</h2>
+        <p class="card-sub">${lang === 'ur' ? 'اگر درد یا بخار زیادہ ہو تو ہمارا اے آئی سسٹم فوراً سرجن کو الرٹ بھیج دے گا۔' : 'Report your pain and temperature daily. Our AI triage immediately alerts your surgeon on red flags.'}</p>
+        <div class="field">
+          <label><span>${lang === 'ur' ? 'درد کی شدت (0–10)' : 'Pain Level (0–10)'}</span> <span class="range-val" id="inlinePainVal">3 / 10</span></label>
+          <input type="range" id="inlinePain" min="0" max="10" step="1" value="3" oninput="document.getElementById('inlinePainVal').textContent=this.value+' / 10'">
+        </div>
+        <div class="field">
+          <label>${lang === 'ur' ? 'جسم کا درجہ حرارت (°C)' : 'Body Temperature (°C)'}</label>
+          <input type="number" id="inlineTemp" step="0.1" min="34" max="43" value="37.0">
+        </div>
+        <button class="btn-primary btn-full" onclick="submitInlineCheckin(${p.id})">
+          ${lang === 'ur' ? 'اے آئی چیک ان جمع کروائیں' : 'Submit Daily Check-In'}
+        </button>
+
+        <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
+          <div style="font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:8px">${lang==='ur'?'گزشتہ چیک ان ریکارڈ':'RECENT HOME CHECK-IN HISTORY'}</div>
+          ${lastCheckin
+            ? p.checkins.slice(-4).reverse().map(c => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--surface-soft);border-radius:8px;margin-bottom:6px;font-size:.82rem">
+                  <span>Pain <b>${c.painLevel}/10</b> · Temp <b>${c.temperature}°C</b></span>
+                  <span class="triage-chip triage-${c.result}">${c.result}</span>
+                </div>`).join('')
+            : `<p style="font-size:.82rem;color:var(--muted);margin:0">${lang==='ur'?'ابھی تک کوئی چیک ان درج نہیں ہوا۔':'No check-ins submitted yet.'}</p>`}
+        </div>
+      </div>
+    </div>`;
 }
 
-async function load() {
-  const res = await fetch('/api/patients');
-  patients = await res.json();
-  render();
+// ============================================================
+// PAGE 5: ADMIN & AI MODEL GOVERNANCE (Anbia)
+// ============================================================
+function renderAdminPage() {
+  const m = modelInfo ? modelInfo.model : null;
+  const templates = modelInfo ? modelInfo.templates : {};
+  const steps = templates[selectedTemplate] || [];
+
+  return `
+    <div class="workspace-2col" style="margin-bottom:20px">
+      <div class="card">
+        <h2>🤖 Explainable AI Model Inspector</h2>
+        <p class="card-sub">${m ? esc(m.name + ' · ' + m.type) : 'Loading model...'}</p>
+        ${m ? `
+          <div style="background:var(--navy);color:#fff;padding:12px 14px;border-radius:10px;font-family:Consolas,monospace;font-size:.8rem;margin-bottom:14px">
+            P(cancel) = 1 / (1 + exp(-(bias ${m.bias} + Σ wᵢ · xᵢ)))<br>
+            Privacy: ${esc(m.privacy)}
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Clinical Feature (xᵢ)</th><th>Learned Weight (wᵢ)</th></tr></thead>
+              <tbody>
+                ${Object.entries(m.weights).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td><strong>+${v}</strong></td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>` : ''}
+      </div>
+
+      <div class="card">
+        <h2>📑 10-Step Procedure Checklist Templates</h2>
+        <p class="card-sub">Standardized surgical pathways configured by Hospital Admin (Anbia).</p>
+        <div class="filter-pills" style="margin-bottom:12px">
+          ${Object.keys(templates).map(k => `<button class="pill ${selectedTemplate===k?'active':''}" onclick="selectedTemplate='${k}';renderPage()">${esc(k)}</button>`).join('')}
+        </div>
+        <ol style="margin:0;padding-left:20px;font-size:.85rem">
+          ${steps.map(s => `<li style="margin:6px 0">${esc(s)}</li>`).join('')}
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛡️ Live Compliance &amp; Clinical Audit Log</h2>
+      <p class="card-sub">Immutable real-time trail of every listing, checklist verification, fitness clearance, OT lock, and AI triage alert.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Timestamp (UTC)</th><th>Role</th><th>Actor</th><th>Action</th><th>Patient / Target</th></tr></thead>
+          <tbody>
+            ${auditLogs.slice(0, 20).map(l => `
+              <tr>
+                <td style="font-family:Consolas,monospace;font-size:.76rem">${esc(l.at.replace('T',' ').slice(0,19))}</td>
+                <td><span class="tag stage">${esc(l.role)}</span></td>
+                <td><strong>${esc(l.actor)}</strong></td>
+                <td>${esc(l.action)}</td>
+                <td>${esc(l.target)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
 }
 
-async function toggle(id, taskId) {
+function renderPage() {
+  const pendingAnaes = patients.filter(p => p.assessment.status === 'PENDING').length;
+  const badge = document.getElementById('badgeAnaes');
+  if (badge) { badge.textContent = pendingAnaes; badge.style.display = pendingAnaes ? 'inline' : 'none'; }
+
+  const root = document.getElementById('pageRoot');
+  if (currentRole === 'surgeon') root.innerHTML = renderSurgeonPage();
+  else if (currentRole === 'anaesthetist') root.innerHTML = renderAnaesthetistPage();
+  else if (currentRole === 'coordinator') root.innerHTML = renderCoordinatorPage();
+  else if (currentRole === 'patient') root.innerHTML = renderPatientPortalPage();
+  else root.innerHTML = renderAdminPage();
+}
+
+// ============================================================
+// API ACTIONS
+// ============================================================
+async function loadAll() {
+  const [pRes, aRes, mRes] = await Promise.all([
+    fetch('/api/patients'), fetch('/api/audit'), fetch('/api/model-info')
+  ]);
+  patients = await pRes.json();
+  auditLogs = await aRes.json();
+  modelInfo = await mRes.json();
+  renderPage();
+}
+
+async function toggleTask(id, taskId, actor) {
   const res = await fetch(`/api/patients/${id}/tasks/${taskId}`, {
-    method: 'PATCH', headers: { 'content-type': 'application/json' }, body: '{}'
+    method: 'PATCH', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ actor })
   });
-  if (res.ok) {
-    const updated = await res.json();
-    patients = patients.map(p => p.id === updated.id ? updated : p);
-    render();
-  }
+  if (res.ok) await loadAll();
 }
 
 async function addPatient(e) {
@@ -765,23 +920,50 @@ async function addPatient(e) {
   const comEl = document.getElementById('com');
   const procEl = document.getElementById('procedure');
   const res = await fetch('/api/patients', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({
-      name: nameEl.value.trim(),
-      procedure: procEl.value,
-      age: parseInt(ageEl.value, 10),
-      comorbidities: parseInt(comEl.value, 10) || 0
-    })
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ name: nameEl.value.trim(), procedure: procEl.value, age: parseInt(ageEl.value, 10), comorbidities: parseInt(comEl.value, 10) || 0 })
   });
   if (res.ok) {
     const created = await res.json();
-    patients.unshift(created);
-    nameEl.value = ''; ageEl.value = ''; comEl.value = '0';
-    render();
-    showToast(`Added ${created.name} with 10-step readiness plan!`, 'success');
+    await loadAll();
+    showToast(`Listed ${created.name} (AI Cancel Risk: ${created.mlPrediction.probabilityPct}%)`, 'success');
   } else {
     showToast('Please enter a valid patient name and age.', 'danger');
+  }
+}
+
+async function saveAssessment(id, status) {
+  const asaClass = document.getElementById('asa-' + id).value;
+  const notes = document.getElementById('notes-' + id).value;
+  const res = await fetch(`/api/patients/${id}/assessment`, {
+    method: 'PATCH', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ status, asaClass, notes })
+  });
+  if (res.ok) {
+    await loadAll();
+    showToast(`Anaesthetist marked case ${status} (${asaClass}).`, status === 'CLEARED' ? 'success' : 'danger');
+  }
+}
+
+async function toggleOT(id, confirmed) {
+  const res = await fetch(`/api/patients/${id}/ot-confirm`, {
+    method: 'PATCH', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ confirmed })
+  });
+  if (res.ok) {
+    await loadAll();
+    showToast(confirmed ? 'OT Slot Confirmed on Surgical Schedule!' : 'OT Confirmation Removed.', 'success');
+  }
+}
+
+async function toggleAttendance(id, confirmed) {
+  const res = await fetch(`/api/patients/${id}/attendance`, {
+    method: 'PATCH', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ confirmed })
+  });
+  if (res.ok) {
+    await loadAll();
+    showToast(confirmed ? 'Surgery attendance confirmed!' : 'Attendance confirmation updated.', 'success');
   }
 }
 
@@ -793,38 +975,40 @@ function openCheckin(id, name) {
   document.getElementById('tempInput').value = '37.0';
   document.getElementById('checkinModal').classList.add('open');
 }
+function closeModal() { document.getElementById('checkinModal').classList.remove('open'); activeCheckinId = null; }
 
-function closeModal() {
-  document.getElementById('checkinModal').classList.remove('open');
-  activeCheckinId = null;
-}
-
-async function submitCheckin() {
-  if (!activeCheckinId) return;
-  const painLevel = parseFloat(document.getElementById('painInput').value);
-  const temperature = parseFloat(document.getElementById('tempInput').value);
-  const res = await fetch(`/api/patients/${activeCheckinId}/checkin`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+async function runCheckinApi(id, painLevel, temperature) {
+  const res = await fetch(`/api/patients/${id}/checkin`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ painLevel, temperature })
   });
   if (res.ok) {
     const data = await res.json();
-    closeModal();
-    await load();
-    if (data.result === 'RECALL_SURGEON') {
-      showToast('🚨 Triage: RECALL_SURGEON triggered! Immediate review required.', 'danger');
-    } else if (data.result === 'WATCH') {
-      showToast('⚠️ Triage: WATCH — Schedule coordinator follow-up.', 'success');
-    } else {
-      showToast('✅ Triage: OK — Recovery progressing normally.', 'success');
-    }
+    await loadAll();
+    if (data.result === 'RECALL_SURGEON') showToast('🚨 Triage: RECALL_SURGEON triggered! Immediate surgeon alert sent.', 'danger');
+    else if (data.result === 'WATCH') showToast('⚠️ Triage: WATCH — Coordinator follow-up scheduled.', 'success');
+    else showToast('✅ Triage: OK — Home recovery on track.', 'success');
   }
+}
+
+async function submitCheckin() {
+  if (!activeCheckinId) return;
+  const id = activeCheckinId;
+  const painLevel = parseFloat(document.getElementById('painInput').value);
+  const temperature = parseFloat(document.getElementById('tempInput').value);
+  closeModal();
+  await runCheckinApi(id, painLevel, temperature);
+}
+
+async function submitInlineCheckin(id) {
+  const painLevel = parseFloat(document.getElementById('inlinePain').value);
+  const temperature = parseFloat(document.getElementById('inlineTemp').value);
+  await runCheckinApi(id, painLevel, temperature);
 }
 
 async function simulateError() {
   await fetch('/api/simulate-error');
-  showToast('HTTP 500 error emitted to /metrics for Prometheus alert testing.', 'danger');
+  showToast('HTTP 500 error emitted to /metrics for Prometheus alerting.', 'danger');
 }
 
 fetch('/health')
@@ -832,8 +1016,8 @@ fetch('/health')
   .then(h => { document.getElementById('version').textContent = h.version + ' | build ' + h.build; })
   .catch(() => { document.getElementById('version').textContent = 'Health check unavailable'; });
 
-setRole('surgeon');
-load();
+document.getElementById('roleDesc').innerHTML = ROLE_INFO[currentRole][lang];
+loadAll();
 </script>
 </body>
 </html>
